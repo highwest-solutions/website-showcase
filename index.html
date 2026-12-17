@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101214">
+<meta name="robots" content="noindex,nofollow">
+<title>Websites &amp; Custom Apps | HighWest Solutions</title>
+<meta name="description" content="Explore three website packages, try working app demos and shortlist custom software ideas for your business.">
+<meta property="og:title" content="HighWest Solutions • Websites &amp; Custom Apps">
+<meta property="og:description" content="Try six interactive examples, compare website pricing and explore 216 ways an app could help your business.">
+<meta property="og:image" content="https://highwest-solutions.github.io/website-showcase/cover.jpg">
+<link rel="icon" href="highwest.svg">
+<link rel="preload" as="font" type="font/ttf" href="professional/media/anton.ttf" crossorigin>
+<link rel="stylesheet" href="showcase.css">
+<link rel="stylesheet" href="apps.css">
+<script defer src="ideas.js"></script>
+<script defer src="apps.js"></script>
+<script defer src="showcase.js"></script>
+<script defer src="range.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#websites">Skip to examples</a>
+<header class="topbar"><div class="bound">
+<a class="hwlogo" href="#top" aria-label="HighWest Solutions home"><img width="54" height="31" src="highwest.svg" alt=""><span>HighWest<small>Solutions</small></span></a>
+<nav aria-label="Showcase"><a href="#websites">Websites</a><a href="#apps"><span>Web </span>Apps</a><a href="#ideas">Ideas</a></nav>
+<a href="pricing.pdf" target="_blank" rel="noopener" class="guide">Pricing<span> guide</span> ↗</a>
+</div></header>
+<main>
+<section class="panorama" aria-labelledby="title">
+<canvas id="terrain" aria-hidden="true"></canvas>
+<div class="bound hero-copy">
+<h1 id="title">Websites <em>&amp; custom apps.</em></h1>
+<p>Compare three website packages, try a <a href="#apps">working demo</a>, or explore <a href="#ideas">216 app ideas</a> for your business.</p>
+</div>
+</section>
+<section class="bound gallery" id="websites" aria-labelledby="web-title">
+<div class="chapter"><h2 id="web-title">Website packages</h2><a href="#compare">Compare tiers ↓</a></div>
+<div id="sites" class="examples"></div>
+<p class="included">Every tier includes mobile-friendly design, hosting, domain setup and two rounds of revisions before launch.</p>
+</section>
+<section id="apps" aria-labelledby="app-title"><div class="bound">
+<div class="chapter"><h2 id="app-title">Custom web apps</h2><a href="#ideas">Browse all 216 ideas ↓</a></div>
+<p class="app-lead">Book a guided hike, put together a coffee order or review a house plan. Try the customer side of each app with fictional details.</p>
+<div id="demos" class="examples"></div>
+<p class="included">Custom apps are quoted after a consultation. We’ll plan the workflow, integrations and ongoing care around your business.</p>
+</div></section>
+<section id="ideas" aria-labelledby="ideas-title">
+<div class="bound">
+<div class="library-heading"><div><span class="eyeline">Idea library &nbsp; / &nbsp; 216 examples</span><h2 id="ideas-title">What could you <em>build?</em></h2></div>
+<p>Pick the ideas that fit your business. Combine them into a shortlist you can share with your team or send back to us for a custom quote.</p></div>
+<div class="searchbar">
+<label class="finder"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><input type="search" id="search" placeholder="Try “rentals”, “inventory” or “AI”" aria-label="Search application ideas" autocomplete="off"></label>
+<button id="shortlist" type="button">My shortlist <span id="howmany">0</span></button>
+</div>
+<div class="library">
+<div><div class="topics" role="group" aria-label="Filter by category"></div><label class="pick">Category <select id="topic"></select></label></div>
+<div><div class="results"><strong id="result-count" role="status"></strong><button hidden id="reset">Clear filters ×</button></div>
+<div id="matches"></div>
+<button class="more" id="more">Show more ideas ↓</button></div>
+</div></div>
+</section>
+<section class="bound pricing" id="compare" aria-labelledby="plans-title">
+<div class="chapter"><h2 id="plans-title">Compare tiers</h2><a href="pricing.pdf" target="_blank" rel="noopener">Full pricing guide ↗</a></div>
+<table><thead><tr><th>Package</th><th>Build</th><th>Monthly care</th><th>Monthly revisions</th></tr></thead>
+<tbody><tr><th>Landing page</th><td>$750</td><td>$45</td><td>1</td></tr><tr><th>Business site</th><td>$1,250</td><td>$85</td><td>5</td></tr><tr><th>Professional site</th><td>$2,500</td><td>$110</td><td>10</td></tr><tr><th>Custom app</th><td colspan="3">Custom quote after consultation</td></tr></tbody></table>
+<div class="terms"><div><h3>Launch &amp; care</h3><p>50% to start and 50% after approval, before launch. Monthly care begins at launch and covers hosting, standard domain renewal, security updates, monitoring and backups. All prices in USD.</p></div>
+<div><h3>Ads &amp; photography</h3><p>Tier 3 includes setup and launch of one Google Ads campaign. Ad spend is paid separately. Ad management is quoted individually. On-site photos start at $200 for up to an hour and 10 edits. Stock photos are free or at cost with your approval.</p></div></div>
+</section>
+</main>
+<footer class="end"><div class="bound"><a class="hwlogo" href="#top" aria-label="Back to top"><img width="54" height="31" src="highwest.svg" alt=""><span>HighWest<small>Solutions</small></span></a><p>Fictional demos. No orders, appointments or payments are processed.</p><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="demo" aria-labelledby="demo-title"><div class="demo-head"><div><strong id="demo-title"></strong><span id="demo-price"></span></div><span class="notice">Interactive demo · Use fictional details only</span><button id="exit">Close ×</button></div><div id="stage"></div></dialog>
+<dialog id="list" aria-labelledby="list-title"><div class="sheet"><div class="chapter"><h2 id="list-title">My shortlist</h2><button id="dismiss">Close ×</button></div><p id="list-help"></p><ul id="saved"></ul>
+<div class="share"><button id="copy">Copy brief</button><button id="link">Copy link</button><button id="back">Browse ideas</button></div><p id="message" role="status"></p><textarea id="manual" readonly aria-label="Copy the selected text" hidden></textarea>
+</div></dialog>
+</body></html>
+
