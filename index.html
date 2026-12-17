@@ -12,18 +12,21 @@
 <meta property="og:image" content="https://highwest-solutions.github.io/website-showcase/cover.jpg?v=3">
 <link rel="icon" href="highwest.svg?v=2">
 <link rel="preload" as="font" type="font/woff2" href="business/fonts/bricolage.woff2" crossorigin>
-<link rel="stylesheet" href="showcase.css?v=3">
+<link rel="stylesheet" href="showcase.css?v=4">
 <link rel="stylesheet" href="apps.css">
 <script defer src="ideas.js?v=3"></script>
 <script defer src="apps.js"></script>
-<script defer src="showcase.js?v=3"></script>
+<script defer src="showcase.js?v=4"></script>
 </head>
 <body id="top">
 <a class="skip" href="#websites">Skip to examples</a>
 <header class="topbar"><div class="bound">
 <a class="hwlogo" href="#top" aria-label="HighWest Solutions home"><img width="54" height="31" src="highwest.svg?v=2" alt=""><span>HighWest<small>Solutions</small></span></a>
-<nav aria-label="Showcase"><a href="#websites">Websites</a><a href="#apps"><span>Web </span>Apps</a><a href="#ideas">Ideas</a></nav>
-<a href="pricing.pdf?v=3" target="_blank" rel="noopener" class="guide">Pricing<span> guide</span> ↗</a>
+<nav aria-label="Showcase">
+<a href="#websites">Websites</a>
+<a href="#apps"><span>Web </span>Apps</a>
+<a href="#ideas" class="ideas-link">Ideas <span aria-hidden="true">↘</span></a>
+</nav>
 </div></header>
 <main>
 <section class="panorama" aria-labelledby="title">
@@ -48,7 +51,7 @@
 </div>
 </section>
 <section class="bound gallery" id="websites" aria-labelledby="web-title">
-<div class="chapter"><h2 id="web-title">Website tiers</h2><a href="#compare">Compare prices ↓</a></div>
+<div class="chapter"><h2 id="web-title">Website tiers</h2></div>
 <div id="sites" class="examples"></div>
 <p class="included">All tiers include mobile design, hosting, domain setup and two rounds of revisions before launch.</p>
 </section>
@@ -79,28 +82,9 @@
 <button class="more" id="more">More ideas ↓</button></div>
 </div></div>
 </section>
-<section class="bound pricing" id="compare" aria-labelledby="plans-title">
-<div class="chapter"><h2 id="plans-title">Compare prices</h2><a href="pricing.pdf?v=3" target="_blank" rel="noopener">Pricing guide ↗</a></div>
-<table>
-<thead><tr><th>Package</th><th>Build</th><th>Monthly care</th><th>Monthly revisions</th></tr></thead>
-<tbody>
-<tr><th scope="row">Tier 1 <small>1 page</small></th><td>$750</td><td>$45</td><td>1</td></tr>
-<tr><th scope="row">Tier 2 <small>5 pages</small></th><td>$1,250</td><td>$85</td><td>5</td></tr>
-<tr><th scope="row">Tier 3 <small>10–20 pages</small></th><td>$2,500</td><td>$110</td><td>10</td></tr>
-<tr><th scope="row">Custom app</th><td colspan="3">Quoted after consultation</td></tr>
-</tbody></table>
-<div class="terms">
-<div><h3>Payment &amp; care</h3>
-<p>50% upfront. 50% after approval, before launch. All prices in USD.</p>
-<p>Monthly care starts at launch and covers hosting, standard domain renewal, security updates, monitoring and backups.</p></div>
-<div><h3>Ads &amp; photos</h3>
-<p>Tier 3 includes setup and launch of one Google Ads campaign. You pay for ads directly. Ask for a management quote.</p>
-<p>On-site photos start at $200 for up to an hour and 10 edits. Stock photos are free or billed at cost with your approval.</p></div>
-</div>
-</section>
 </main>
 <footer class="end"><div class="bound"><a class="hwlogo" href="#top" aria-label="Back to top"><img width="54" height="31" src="highwest.svg?v=2" alt=""><span>HighWest<small>Solutions</small></span></a><p>Demos only. No real bookings, orders or payments.</p><a href="#top">Back to top ↑</a></div></footer>
-<dialog id="demo" aria-labelledby="demo-title"><div class="demo-head"><div><strong id="demo-title"></strong><span id="demo-price"></span></div><span class="notice">Demo · Use fictional details</span><button id="exit">Close ×</button></div><div id="stage"></div></dialog>
+<dialog id="demo" aria-labelledby="demo-title"><div class="demo-head"><strong id="demo-title"></strong><span class="notice">Demo · Use fictional details</span><button id="exit">Close ×</button></div><div id="stage"></div></dialog>
 <dialog id="list" aria-labelledby="list-title"><div class="sheet"><div class="chapter"><h2 id="list-title">My shortlist</h2><button id="dismiss">Close ×</button></div><p id="list-help"></p><ul id="saved"></ul>
 <div class="share"><button id="copy">Copy brief</button><button id="link">Copy link</button><button id="back">Browse ideas</button></div><p id="message" role="status"></p><textarea id="manual" readonly aria-label="Copy the selected text" hidden></textarea>
 </div></dialog>

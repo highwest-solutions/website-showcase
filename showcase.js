@@ -2,12 +2,12 @@
   'use strict';
   const $=s=>document.querySelector(s);
   const samples=[
-    ['landing','Sombra Studio','Tier 1','1 page','$750','$45','Show your services and collect inquiries.','sombra/index.html'],
-    ['business','Good Mud','Tier 2','5 pages','$1,250','$85','Add contact forms, video and SEO.','business/index.html'],
-    ['professional','Undertow','Tier 3','10–20 pages','$2,500','$110','Add animation, search monitoring and Google Ads setup.','professional/index.html'],
-    ['booking','Switchback','Online bookings','','','','Pick a hike and check the group price.'],
-    ['store','Daybreak','Online store','','','','Choose a roast and preview checkout.'],
-    ['portal','Forma','Client portal','','','','Review a floor plan and request a change.']
+    ['landing','Sombra Studio','Tier 1','1 page','Show your services and collect inquiries.','sombra/index.html'],
+    ['business','Good Mud','Tier 2','5 pages','Add contact forms, video and SEO.','business/index.html'],
+    ['professional','Undertow','Tier 3','10–20 pages','Add animation, search monitoring and Google Ads setup.','professional/index.html'],
+    ['booking','Switchback','Online bookings','','Choose a hike, date and group size.'],
+    ['store','Daybreak','Online store','','Choose a roast and preview checkout.'],
+    ['portal','Forma','Client portal','','Review a floor plan and request a change.']
   ];
   const byId=new Map(samples.map(s=>[s[0],s]));
   const heroMedia={
@@ -16,14 +16,13 @@
     professional:'<video autoplay muted loop playsinline preload="metadata" poster="professional/media/salt1-sm.webp" aria-hidden="true"><source src="professional/media/salt.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)"><source src="professional/media/salt.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)"></video><img class="crest" src="professional/crest.svg" alt="">'
   };
   const demo=$('#demo'),stage=$('#stage'),list=$('#list');
-  for(const [id,name,title,pages,price,care,body,url] of samples){
+  for(const [id,name,title,pages,body,url] of samples){
     const target='#demo/'+id, text=(url?'View ':'Try ')+name;
     const el=document.createElement('article');
     el.className='example';
     el.innerHTML='<div class="tile-media"><a tabindex="-1" aria-label="'+text+'" href="'+target+'" class="scene '+(id==='professional'?'reel':'')+'">'+(heroMedia[id]||window.demoArt(id))+'</a>'+
     (id==='professional'?'<button id="motion" aria-label="Pause film preview">Ⅱ</button>':'')+'</div>'+
     '<div class="card-title"><h3>'+title+'</h3>'+(pages?'<span>'+pages+'</span>':'')+'</div>'+
-    (price?'<div class="fee"><b>'+price+'</b><span>+ '+care+'/month for care</span></div>':'')+
     '<p>'+body+'</p><a class="try" href="'+target+'">'+text+' <span aria-hidden="true">↗</span></a>';
     $(url?'#sites':'#demos').append(el);
   }
@@ -59,7 +58,7 @@
   }
   let active;
   function exit(){
-    const useApps=!byId.get(active)?.[7];
+    const useApps=!byId.get(active)?.[5];
     history.replaceState(null,'',useApps?'#apps':'#websites');
     closeStage();
   }
@@ -72,10 +71,9 @@
   demo.oncancel=e=>{e.preventDefault();exit()};
   $('#exit').onclick=exit;
   function openStage(id,page){
-    const [,name,title,,price,care,,url]=byId.get(id);
+    const [,name,title,,,url]=byId.get(id);
     active=id;
     $('#demo-title').textContent=name+' / '+title;
-    $('#demo-price').textContent=price?price+' build · '+care+'/month for care':'Custom quote';
     stage.replaceChildren();
     stage.scrollTop=0;
     if(!demo.open)demo.showModal();
