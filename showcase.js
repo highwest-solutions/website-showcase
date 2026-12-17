@@ -2,12 +2,12 @@
   'use strict';
   const $=s=>document.querySelector(s);
   const samples=[
-    ['landing','Sombra Studio','Single Page','Interior design','$750','$45','Introduce one service with a clear next step. Sombra pairs a residential project with an inquiry form. Includes one revision per month.','sombra/index.html'],
-    ['business','Good Mud','Five Pages','Dog grooming','$1,250','$85','Show services, pricing and past work. Try a grooming inquiry with a service already selected. Includes SEO, embedded video and five revisions per month.','business/index.html'],
-    ['professional','Undertow','10–20 Pages','Film production','$2,500','$110','Explore 17 pages, six films, a color lab and an interactive map. Includes animation, Google Search monitoring and ten revisions per month.','professional/index.html'],
-    ['booking','Switchback','Online bookings','Scheduling','','','Choose a hike, a departure time and your group size. See the itinerary and total price update as you go.'],
-    ['store','Daybreak','Online store','Commerce','','','Browse specialty coffees, choose a bag, edit your cart and see how a sample checkout works.'],
-    ['portal','Forma','Client portal','Project workspace','','','Follow a project from concept to completion, review design files, approve a plan and preview a message.']
+    ['landing','Sombra Studio','Tier 1','1 page','$750','$45','Show your services and collect inquiries.','sombra/index.html'],
+    ['business','Good Mud','Tier 2','5 pages','$1,250','$85','Add contact forms, video and SEO.','business/index.html'],
+    ['professional','Undertow','Tier 3','10–20 pages','$2,500','$110','Add animation, search monitoring and Google Ads setup.','professional/index.html'],
+    ['booking','Switchback','Online bookings','','','','Pick a hike and check the group price.'],
+    ['store','Daybreak','Online store','','','','Choose a roast and preview checkout.'],
+    ['portal','Forma','Client portal','','','','Review a floor plan and request a change.']
   ];
   const byId=new Map(samples.map(s=>[s[0],s]));
   const heroMedia={
@@ -16,14 +16,14 @@
     professional:'<video autoplay muted loop playsinline preload="metadata" poster="professional/media/salt1-sm.webp" aria-hidden="true"><source src="professional/media/salt.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)"><source src="professional/media/salt.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)"></video><img class="crest" src="professional/crest.svg" alt="">'
   };
   const demo=$('#demo'),stage=$('#stage'),list=$('#list');
-  for(const [id,name,title,feature,price,care,body,url] of samples){
-    const target='#demo/'+id, text=(url?'Explore ':'Try ')+name;
+  for(const [id,name,title,pages,price,care,body,url] of samples){
+    const target='#demo/'+id, text=(url?'View ':'Try ')+name;
     const el=document.createElement('article');
     el.className='example';
     el.innerHTML='<div class="tile-media"><a tabindex="-1" aria-label="'+text+'" href="'+target+'" class="scene '+(id==='professional'?'reel':'')+'">'+(heroMedia[id]||window.demoArt(id))+'</a>'+
     (id==='professional'?'<button id="motion" aria-label="Pause film preview">Ⅱ</button>':'')+'</div>'+
-    '<div class="card-meta"><span>'+feature+'</span><span>'+(url?name:'Custom quote')+'</span></div>'+
-    '<h3>'+title+'</h3>'+(price?'<div class="fee"><b>'+price+'</b><span>to build · '+care+'/month care</span></div>':'')+
+    '<div class="card-title"><h3>'+title+'</h3>'+(pages?'<span>'+pages+'</span>':'')+'</div>'+
+    (price?'<div class="fee"><b>'+price+'</b><span>+ '+care+'/month for care</span></div>':'')+
     '<p>'+body+'</p><a class="try" href="'+target+'">'+text+' <span aria-hidden="true">↗</span></a>';
     $(url?'#sites':'#demos').append(el);
   }
@@ -75,7 +75,7 @@
     const [,name,title,,price,care,,url]=byId.get(id);
     active=id;
     $('#demo-title').textContent=name+' / '+title;
-    $('#demo-price').textContent=price?price+' to build · '+care+'/month care':'Custom quote · Sample only';
+    $('#demo-price').textContent=price?price+' build · '+care+'/month for care':'Custom quote';
     stage.replaceChildren();
     stage.scrollTop=0;
     if(!demo.open)demo.showModal();
@@ -154,7 +154,7 @@
       card.innerHTML='<small>'+icon(i.g)+i.group+'</small><h3>'+i.name+'</h3><button data-id="'+i.id+'"></button><p>'+i.description+'</p>';
       matches.append(card);
     }
-    if(!end)matches.innerHTML='<p class="empty">No matches here. Try a broader task like “order” or “report”, or clear the filters to see every category.</p>';
+    if(!end)matches.innerHTML='<p class="empty">No matches. Try another word or clear the filters.</p>';
     markSelected();
   }
   function markSelected(){
@@ -185,7 +185,7 @@
   const picked=()=>[...selected].map(id=>all.get(id));
   function review(){
     $('#message').textContent='';$('#manual').hidden=true;
-    $('#list-help').textContent=selected.size?'Copy these ideas into your reply or share a link to this selection. Your choices stay in this tab unless you share them.':'Use the + next to any idea to collect it here. You can then copy a brief or share a link.';
+    $('#list-help').textContent=selected.size?'Copy your brief or share a link.':'Select + beside an idea to save it here.';
     $('#copy').hidden=!selected.size;$('#link').hidden=!selected.size||location.protocol==='file:';
     $('#saved').replaceChildren();
     for(const i of picked()){
@@ -203,7 +203,7 @@
     try{await navigator.clipboard.writeText(value);$('#message').textContent=success;$('#manual').hidden=true}
     catch{const area=$('#manual');area.hidden=false;area.value=value;area.focus();area.select();$('#message').textContent='Copy the selected text below.'}
   }
-  $('#copy').onclick=()=>share('Hi HighWest Solutions, I’d like to discuss a custom app with these features.\n\n'+picked().map(i=>'• '+i.name+' — '+i.description).join('\n')+'\n\nWhat would you need to put together an estimate?', 'Brief copied. Paste it into your reply.');
+  $('#copy').onclick=()=>share('Hi HighWest Solutions, could you quote an app with these features?\n\n'+picked().map(i=>'• '+i.name+' — '+i.description).join('\n'), 'Brief copied.');
   $('#link').onclick=()=>share(location.origin+location.pathname+'#shortlist/'+[...selected].join(','),'Shortlist link copied.');
   $('#shortlist').onclick=review;
   $('#dismiss').onclick=()=>list.close();

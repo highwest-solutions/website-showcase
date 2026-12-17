@@ -1,0 +1,29 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 40" fill="none" stroke="#193735" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke="none">
+    <circle cx="23" cy="22" r="14" fill="#ffb27e"/>
+    <circle cx="76" cy="21" r="14" fill="#f8cb7d"/>
+    <circle cx="131" cy="19" r="14" fill="#ff986c"/>
+  </g>
+  <!-- Foothills -->
+  <path fill="#c4ddc0" d="M3 31Q11 18 24 25Q35 19 45 31Z"/>
+  <path fill="#69aa8e" d="M4 31Q15 23 27 28L43 31Z"/>
+  <path fill="#ebf3da" d="M24 24L34 15L45 31H13Z"/>
+  <path fill="#579680" d="M34 15L32 23L36 31H45Z"/>
+  <path d="M3 31H47M11 35H28M4 17Q8 16 10 19Q11 15 15 15"/>
+  <!-- The saddle -->
+  <g transform="translate(52)">
+    <path fill="#c6e6d4" d="M3 31L17 13L30 31Z"/>
+    <path fill="#47907b" d="M17 13L17 21L13 24L17 31H32Z"/>
+    <path fill="#f5f5dc" d="M17 31L32 10L46 31Z"/>
+    <path fill="#579680" d="M32 10L31 18L28 21L34 31H46Z"/>
+    <path d="M2 31H48M21 35H36M4 11Q8 11 10 14Q12 10 16 10"/>
+  </g>
+  <!-- Summit -->
+  <g transform="translate(104)">
+    <path fill="#b3d3bb" d="M2 31L12 17L23 31ZM25 31L39 14L48 31Z"/>
+    <path fill="#f5f5dc" d="M8 31L26 5L41 31Z"/>
+    <path fill="#599b81" d="M26 5L26 16L23 21L27 31H41Z"/>
+    <path fill="white" d="M26 5L18 17L23 15L26 18L29 15L33 17Z"/>
+    <path d="M2 31H49M14 35H31M2 9Q6 9 8 12Q10 8 14 8"/>
+  </g>
+</svg>
