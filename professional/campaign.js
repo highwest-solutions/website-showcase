@@ -42,7 +42,7 @@
     table.classList.remove('dragging');
     snap(Math.round((angle + 23)/180));
   };
-  const links = document.querySelectorAll('.campaign-start, header a[href="contact.html"], footer a[href="contact.html"]');
+  const links = document.querySelectorAll('.campaign-start, header a[href^="contact.html"], footer a[href^="contact.html"]');
   function select(step) {
     index = (index + step + films.length) % films.length;
     const [id,title,place,notes] = films[index];
@@ -59,7 +59,7 @@
     get('#edit-title').textContent = title;
     get('#starting-point').textContent = 'Start with ' + title + ' as your reference. Review the crew, schedule and deliverables before you write a brief.';
     links.forEach(a => {
-      a.href = 'plan.html?type=1&film=' + id + '&format=landscape&release=social&look=amber';
+      a.href = 'plan.html?type=1&film=' + id + '&format=landscape&release=social&look=amber&v=8';
     });
     if (!step) return;
     for (const v of document.querySelectorAll('.campaign main video')) {

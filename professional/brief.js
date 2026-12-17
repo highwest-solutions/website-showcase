@@ -140,7 +140,7 @@
   }
   if (!Object.hasOwn(choices.film, query.get("film")))
     state.film = choices.type[state.type].film;
-  const route = (page) => page + ".html?" + new URLSearchParams(state);
+  const route = (page) => page + ".html?" + new URLSearchParams({ ...state, v: "8" });
 
   if (find(".lab-room")) {
     const button = find('.lab-choices [data-stock="' + state.look + '"]');
