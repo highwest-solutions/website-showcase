@@ -24,7 +24,7 @@
     el.innerHTML='<div class="tile-media"><a tabindex="-1" aria-label="'+text+'" href="'+target+'" class="scene '+(id==='professional'?'reel':'')+'">'+(heroMedia[id]||window.demoArt(id))+'</a>'+
     (id==='professional'?'<button id="motion" aria-label="Pause film preview">Ⅱ</button>':'')+'</div>'+
     '<div class="card-title"><h3>'+title+'</h3>'+(pages?'<span>'+pages+'</span>':'')+'</div>'+
-    '<p>'+body+'</p><a class="try" href="'+target+'">'+text+' <span aria-hidden="true">↗</span></a>';
+    '<p>'+body+'</p><a class="action try" href="'+target+'">'+text+'<span class="direction" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>';
     $(url?'#sites':'#demos').append(el);
   }
   const reel=$('.reel video'),toggle=$('#motion'),motion=matchMedia('(prefers-reduced-motion: reduce)');

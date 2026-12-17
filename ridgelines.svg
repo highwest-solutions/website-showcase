@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 60">
+  <defs>
+    <path id="fir" d="M0 0l-4 15 2-1-5 12 4-1-6 12 8-2v5h2v-5l8 2-6-12 4 1-5-12 2 1Z"/>
+    <path id="birds" d="M0 4q5-1 8 3 1-6 7-7m5 10q3-2 6 0 1-4 4-5" fill="none" stroke="#b4deca" stroke-width="1.6" stroke-linecap="round"/>
+  </defs>
+  <!-- Foothills -->
+  <use href="#birds" x="61" y="12"/>
+  <path fill="#60a388" d="M14 60q23-8 44-16t40-7q30 3 46 14l36-16v25Z"/>
+  <path fill="#96c7a0" d="m62 60 15-16 11-5 21-21 26 28 25 14Z"/>
+  <path fill="#468b7c" d="m109 18-7 21 5-3-16 24h69l-25-14Z"/>
+  <path fill="#18544e" d="M0 60q58-2 84-14 15-6 40 1t56-8v21Z"/>
+  <path fill="#123f40" d="M49 60q34-12 72-8 33 2 59-14v22Z"/>
+  <g fill="#123f40"><use href="#fir" transform="translate(118 30) scale(.73)"/><use href="#fir" transform="translate(108 40) scale(.5)"/></g>
+  <!-- Forest -->
+  <g transform="translate(180)">
+    <path fill="#5da08a" d="m10 60 43-17 13-11 6 2 15-15 31 26 62-14v29Z"/>
+    <path fill="#397e71" d="m87 19-5 15 3-2-12 20 44-6Z"/>
+    <path fill="#a0cda6" d="m61 60 17-19 9-5 19-25 29 35 26 14Z"/>
+    <path fill="#548f79" d="m106 11-5 24-6 3-2 16 43-8Z"/>
+    <path fill="#1c524e" d="M0 60q30-2 52-11l15-6 25 6 9-7 32 10 47-21v29Z"/>
+    <g fill="#1c524e"><use href="#fir" transform="translate(59 25) scale(.67)"/><use href="#fir" transform="translate(67 34) scale(.43)"/></g>
+    <path fill="#123f40" d="M34 60q43-3 68-12l27 4q33-2 51-16v24Z"/>
+    <g fill="#123f40"><use href="#fir" x="114" y="16"/><use href="#fir" transform="translate(102 29) scale(.66)"/><use href="#fir" transform="translate(92 37) scale(.48)"/></g>
+  </g>
+  <!-- High country -->
+  <g transform="translate(360)">
+    <use href="#birds" x="35" y="12"/>
+    <path fill="#76b095" d="m0 60 38-14 16-11 9 1 15-17 17 19 45 17 40-29v34Z"/>
+    <path fill="#397e71" d="m78 19-9 30 27-10Z"/>
+    <path fill="#a5cfae" d="m35 60 20-9 13-12 9 1 24-34 13 14 6 2 25 28 35-11v21Z"/>
+    <path fill="#508f7e" d="m101 6-9 30 8-5-7 16 55 7-28-32-6-2Z"/>
+    <path fill="#edf4d8" d="m101 6-13 18 9-4 5 6 3-8 10 6Z"/>
+    <path fill="#1c524e" d="M11 60q12-7 50-10l21-5 6 1 25-18 23 21 44-15v26Z"/>
+    <path fill="#123f40" d="M39 60q22-13 66-8l24-5 24 4 27-15v24Z"/>
+    <g fill="#123f40"><use href="#fir" transform="translate(80 35) scale(.5)"/><use href="#fir" transform="translate(73 26) scale(.71)"/><use href="#fir" transform="translate(121 28) scale(.73)"/></g>
+  </g>
+</svg>
