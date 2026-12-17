@@ -301,7 +301,7 @@ window.HIGHWEST_IDEAS = [
       ["Newsletter preference center", "Let readers choose topics, delivery frequency and which local edition they receive."],
       ["Partner perk exchange", "Let members redeem partner offers at nearby businesses using a single-use code."],
       ["Exhibit interest tracker", "Show trade show staff which product displays prompted the most follow-up requests."],
-      ["Landing page experiments", "Compare two signup page designs by how many visitors finish the same form."],
+      ["Signup page experiments", "Compare two signup page designs by how many visitors finish the same form."],
       ["Back-in-stock alerts", "Let shoppers request a message when a specific product variant returns to their local store."],
     ],
   },

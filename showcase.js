@@ -2,9 +2,9 @@
   'use strict';
   const $=s=>document.querySelector(s);
   const samples=[
-    ['landing','Sombra Studio','Landing page','1 page','$750','$45','Introduce one service with a clear next step. Sombra pairs a residential project with an inquiry form. Includes one revision per month.','sombra/index.html'],
-    ['business','Good Mud','Business site','5 custom pages','$1,250','$85','Show services, pricing and past work. Try a grooming inquiry with a service already selected. Includes SEO, embedded video and five revisions per month.','business/index.html'],
-    ['professional','Undertow','Professional site','10–20 custom pages','$2,500','$110','Explore 17 pages, six films, a color lab and an interactive map. Includes Tier 2 features, animation, Google Search monitoring and ten monthly revisions.','professional/index.html'],
+    ['landing','Sombra Studio','Single Page','Interior design','$750','$45','Introduce one service with a clear next step. Sombra pairs a residential project with an inquiry form. Includes one revision per month.','sombra/index.html'],
+    ['business','Good Mud','Five Pages','Dog grooming','$1,250','$85','Show services, pricing and past work. Try a grooming inquiry with a service already selected. Includes SEO, embedded video and five revisions per month.','business/index.html'],
+    ['professional','Undertow','10–20 Pages','Film production','$2,500','$110','Explore 17 pages, six films, a color lab and an interactive map. Includes animation, Google Search monitoring and ten revisions per month.','professional/index.html'],
     ['booking','Switchback','Online bookings','Scheduling','','','Choose a hike, a departure time and your group size. See the itinerary and total price update as you go.'],
     ['store','Daybreak','Online store','Commerce','','','Browse specialty coffees, choose a bag, edit your cart and see how a sample checkout works.'],
     ['portal','Forma','Client portal','Project workspace','','','Follow a project from concept to completion, review design files, approve a plan and preview a message.']
@@ -16,13 +16,13 @@
     professional:'<video autoplay muted loop playsinline preload="metadata" poster="professional/media/salt1-sm.webp" aria-hidden="true"><source src="professional/media/salt.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)"><source src="professional/media/salt.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)"></video><img class="crest" src="professional/crest.svg" alt="">'
   };
   const demo=$('#demo'),stage=$('#stage'),list=$('#list');
-  for(const [i,[id,name,title,feature,price,care,body,url]] of samples.entries()){
+  for(const [id,name,title,feature,price,care,body,url] of samples){
     const target='#demo/'+id, text=(url?'Explore ':'Try ')+name;
     const el=document.createElement('article');
     el.className='example';
     el.innerHTML='<div class="tile-media"><a tabindex="-1" aria-label="'+text+'" href="'+target+'" class="scene '+(id==='professional'?'reel':'')+'">'+(heroMedia[id]||window.demoArt(id))+'</a>'+
     (id==='professional'?'<button id="motion" aria-label="Pause film preview">Ⅱ</button>':'')+'</div>'+
-    '<div class="card-meta"><span>'+(url?'Tier 0'+(i+1):feature)+'</span><span>'+(url?feature:'Custom quote')+'</span></div>'+
+    '<div class="card-meta"><span>'+feature+'</span><span>'+(url?name:'Custom quote')+'</span></div>'+
     '<h3>'+title+'</h3>'+(price?'<div class="fee"><b>'+price+'</b><span>to build · '+care+'/month care</span></div>':'')+
     '<p>'+body+'</p><a class="try" href="'+target+'">'+text+' <span aria-hidden="true">↗</span></a>';
     $(url?'#sites':'#demos').append(el);
