@@ -26,7 +26,7 @@ Fictional portfolio. The six silent edits, studio reel, previews and stills use 
 
 ## Artwork
 
-The illustrated film covers, atlas, engraved landscapes and camera are AI-generated artwork. The display lettering, seal, sun, icons and moving tide lines are drawn in SVG and Canvas. The film footage is licensed separately above.
+The illustrated film covers, atlas, engraved landscapes and camera are AI-generated artwork. The display lettering, seal, sun and icons are drawn in SVG. The film footage is licensed separately above.
 
 ## Red Shift
 
