@@ -59,7 +59,7 @@
     get('#edit-title').textContent = title;
     get('#starting-point').textContent = 'Start with ' + title + ' as your reference. Review the crew, schedule and deliverables before you write a brief.';
     links.forEach(a => {
-      a.href = 'plan.html?type=1&film=' + id + '&format=landscape&release=social&look=amber&v=8';
+      a.href = 'plan.html?type=1&film=' + id + '&format=landscape&release=social&look=amber&v=9';
     });
     if (!step) return;
     for (const v of document.querySelectorAll('.campaign main video')) {

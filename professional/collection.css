@@ -253,7 +253,7 @@
     #031618d6
   );
 }
-.clean-mode :is(header, footer, .cinema-title h1, .deck, .datum, .stage:after) {
+.clean-mode :is(header, footer, .cinema-title h1, .deck, .stage:after) {
   display: none;
 }
 .clean-mode .cinema-title {
@@ -262,10 +262,6 @@
 }
 .clean-mode .clean:not(:focus-visible, :hover) {
   opacity: 0.55;
-}
-body.screening .pause {
-  right: var(--g);
-  bottom: 38px;
 }
 .still .pause {
   width: auto;
@@ -276,9 +272,6 @@ body.screening .pause {
   border-radius: 2px;
   font: var(--mono);
   text-transform: uppercase;
-}
-.still:is(.index, .screening) .pause {
-  bottom: 120px;
 }
 /* Foldout and field notes */
 .map-banner,
@@ -658,22 +651,6 @@ summary::-webkit-details-marker {
   color: var(--ink);
 }
 @media (min-width: 741px) and (max-width: 1050px) {
-  .deck {
-    gap: 8px;
-    padding-right: 54px;
-  }
-  .tracks {
-    gap: 5px;
-  }
-  .tracks button {
-    width: 5.15vw;
-  }
-  .slide:not([hidden]) {
-    column-gap: 10px;
-  }
-  .slide .play span {
-    display: none;
-  }
   .chart {
     grid-template-columns: 1.6fr 1fr;
     gap: 4vw;
@@ -776,12 +753,6 @@ summary::-webkit-details-marker {
   .drop .gear {
     display: none;
   }
-  body.screening .pause {
-    bottom: 18px;
-  }
-  .still:is(.index, .screening) .pause {
-    bottom: 145px;
-  }
   .cinema-title {
     top: 98px;
   }
@@ -790,12 +761,6 @@ summary::-webkit-details-marker {
     font-size: 10px;
     letter-spacing: 0;
     padding: 12px 9px;
-  }
-  .tracks {
-    gap: 3px;
-  }
-  .tracks img {
-    object-fit: cover;
   }
   .map-banner {
     min-height: 410px;
@@ -870,23 +835,6 @@ summary::-webkit-details-marker {
   }
   .ticket {
     padding: 18px;
-  }
-}
-@media (max-width: 390px) {
-  .tracks img {
-    height: 36px;
-  }
-  .slide .play span {
-    font-size: 10px;
-  }
-  .slide .play {
-    gap: 8px;
-  }
-  .slide small {
-    letter-spacing: 0.02em;
-  }
-  .slide .link {
-    font-size: 13px;
   }
 }
 
@@ -977,24 +925,6 @@ summary::-webkit-details-marker {
 [data-world="mesa"] .landmark.mesa,
 [data-world="beacon"] .landmark.beacon {
   opacity: 1;
-}
-body:not([data-world="salt"]) .crest .sunset > path {
-  opacity: 0;
-}
-body:not([data-world="salt"]) .crest .gulls {
-  opacity: 0;
-}
-[data-world="loam"] .crest .rays {
-  opacity: 0.35;
-}
-[data-world="loam"] .crest .landmark {
-  color: var(--hue);
-}
-[data-world="drift"] .crest .rays,
-[data-world="mesa"] .crest .rays,
-[data-world="beacon"] .crest .rays,
-[data-world="breath"] .crest .rays {
-  opacity: 0;
 }
 .landmark .lamp {
   animation: lantern 3.4s ease-in-out infinite alternate;

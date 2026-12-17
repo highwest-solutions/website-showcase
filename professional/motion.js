@@ -3,12 +3,10 @@ const dialog = $("dialog"),
   player = $("dialog video");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const pause = $(".pause");
-const features = [...document.querySelectorAll(".feature")];
 const backgrounds = [...document.querySelectorAll(".ambient,.feature")];
 const visible = new Set();
 let playing = !reduced.matches,
-  blocked = false,
-  index = 0;
+  blocked = false;
 pause.hidden = false;
 
 // Keep both codecs available. Only attach deferred sources for a film
@@ -27,7 +25,8 @@ function loadFilm(v) {
 }
 function animate() {
   const run = playing && !blocked;
-  pause.textContent = run ? "Ⅱ" : "▶ Play films";
+  const label = run ? "Ⅱ" : "▶ Play films";
+  if (pause.textContent !== label) pause.textContent = label;
   pause.setAttribute("aria-label", run ? "Pause motion" : "Resume motion");
   document.body.classList.toggle("still", !run);
   for (const v of backgrounds) {
@@ -90,58 +89,6 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("visibilitychange", animate);
 window.addEventListener("pageshow", animate);
-if (features.length) {
-  const dial = $(".datum");
-  const format = (t) => "00:" + String(Math.floor(t || 0)).padStart(2, "0");
-  const slides = [...document.querySelectorAll(".slide")],
-    tracks = [...document.querySelectorAll(".tracks button")];
-  function show(i) {
-    index = (i + slides.length) % slides.length;
-    features.forEach((v, n) => {
-      v.dataset.current = String(n === index);
-      slides[n].hidden = n !== index;
-      tracks[n].setAttribute("aria-pressed", n === index);
-      if (n === index && v.readyState) v.currentTime = 0;
-    });
-    document.body.dataset.world = features[index].dataset.src;
-    dial.lastElementChild.textContent =
-      slides[index].querySelector(".play small").textContent;
-    dial.firstElementChild.textContent = "00:00";
-    dial.style.setProperty("--progress", 0);
-    animate();
-  }
-  tracks.forEach((t, i) => (t.onclick = () => show(i)));
-  document
-    .querySelectorAll("[data-step]")
-    .forEach((b) => (b.onclick = () => show(index + Number(b.dataset.step))));
-  features.forEach((v, i) => {
-    v.onended = () => {
-      if (index === i && playing) show(i + 1);
-    };
-    v.ontimeupdate = () => {
-      if (i === index) {
-        dial.firstElementChild.textContent = format(v.currentTime);
-        dial.style.setProperty("--progress", v.currentTime / v.duration || 0);
-      }
-      tracks[i].style.setProperty(
-        "--progress",
-        v.currentTime / v.duration || 0,
-      );
-      if (i === 0) {
-        const t = Math.max(0, v.currentTime - 4);
-        v.style.objectPosition =
-          (v.currentTime < 4 ? 50 : t < 4.5 ? 66 - 5.6 * t : 50) + "% center";
-      }
-      if (i === index && playing && v.duration - v.currentTime < 2) {
-        const next = features[(i + 1) % features.length];
-        if (next.preload !== "auto") {
-          next.preload = "auto";
-          loadFilm(next);
-        }
-      }
-    };
-  });
-}
 animate();
 
 const shots = {

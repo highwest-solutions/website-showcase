@@ -95,7 +95,7 @@
       if(id==='business')path=mudURL(page);
       if(id==='professional'&&experiences.has(page))path='professional/'+page+'.html';
       if(id==='landing'&&['project','services','inquiry'].includes(page))path+='#sombra-'+page;
-      f.src=id==='professional'?path+'?v=8':path;
+      f.src=id==='professional'?path+'?v=9':path;
       stage.append(f);
     }else window.mountDemo(stage,id);
   }
