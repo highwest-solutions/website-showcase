@@ -64,3 +64,12 @@ Fictional studio. The yellow hero is AI artwork. Other photos come from Pexels. 
 # Sombra Studio
 
 This fictional design studio uses illustrative AI photography.
+
+## Good Mud short film
+
+Illustrative 15-second edit of four clips by Tima Miroshnichenko, December 2020, under the [Pexels license](https://www.pexels.com/license/). The people and location do not represent Good Mud.
+
+- [Drying](https://www.pexels.com/video/a-professional-grooming-a-dog-6132696/)
+- [Coat detail](https://www.pexels.com/video/small-pet-being-groomed-6132695/)
+- [At the table](https://www.pexels.com/video/a-professional-grooming-a-small-dog-6131736/)
+- [Brushing](https://www.pexels.com/video/small-dog-being-groomed-6132697/)

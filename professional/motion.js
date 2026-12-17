@@ -271,49 +271,6 @@ const range = $(".compare input");
 if (range)
   range.oninput = () =>
     range.parentElement.style.setProperty("--pos", range.value + "%");
-const form = $("form");
-if (form) {
-  const summary = $("#summary"),
-    params = new URLSearchParams(location.search);
-  const type = params.get("type");
-  if (type && /^[0-3]$/.test(type))
-    form.querySelector("select").selectedIndex = Number(type);
-  for (const [key, select] of [
-    ["film", $("#reference")],
-    ["format", $("#format")],
-  ]) {
-    const value = params.get(key);
-    if ([...select.options].some((o) => o.value === value))
-      select.value = value;
-  }
-  form.onsubmit = (e) => {
-    e.preventDefault();
-    $("#summary p").textContent = [...form.querySelectorAll("label")]
-      .map((l) => {
-        const field = l.lastElementChild;
-        return (
-          l.firstChild.textContent +
-          " — " +
-          (field.selectedOptions?.[0]?.textContent || field.value)
-        );
-      })
-      .join("\n\n");
-    form.hidden = true;
-    summary.hidden = false;
-    summary.focus();
-  };
-  $("form button").disabled = false;
-  $("#edit").onclick = () => {
-    summary.hidden = true;
-    form.hidden = false;
-    form.elements[0].focus();
-  };
-  $("#clear").onclick = () => {
-    form.reset();
-    $("#summary p").textContent = "";
-    $("#edit").click();
-  };
-}
 if (parent !== window) {
   document.addEventListener("click", (e) => {
     if (e.target.closest('a[href^="../index.html#websites"]')) {

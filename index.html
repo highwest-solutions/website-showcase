@@ -12,11 +12,13 @@
 <meta property="og:image" content="https://highwest-solutions.github.io/website-showcase/cover.jpg?v=3">
 <link rel="icon" href="highwest.svg?v=2">
 <link rel="preload" as="font" type="font/woff2" href="business/fonts/bricolage.woff2" crossorigin>
-<link rel="stylesheet" href="showcase.css?v=6">
+<link rel="stylesheet" href="showcase.css?v=7">
+<link rel="stylesheet" href="tiers.css?v=7">
 <link rel="stylesheet" href="apps.css?v=5">
 <script defer src="ideas.js?v=3"></script>
 <script defer src="apps.js?v=5"></script>
-<script defer src="showcase.js?v=6"></script>
+<script defer src="showcase.js?v=7"></script>
+<script defer src="tiers.js?v=7"></script>
 </head>
 <body id="top">
 <a class="skip" href="#websites">Skip to examples</a>
@@ -54,8 +56,75 @@
 </div>
 </section>
 <section class="bound gallery" id="websites" aria-labelledby="web-title">
-<div class="chapter"><h2 id="web-title">Website tiers</h2></div>
+<div class="chapter"><h2 id="web-title">Website tiers</h2><a href="#differences">Compare tiers ↓</a></div>
 <div id="sites" class="examples"></div>
+<section class="inside" id="inside-landing" aria-labelledby="landing-goal" hidden>
+  <div><span class="eyeline">Tier 1 · One page</span><h3 id="landing-goal">Make a first impression.</h3>
+    <p>Give a referral everything they need to decide whether to call.</p>
+    <ul><li>Custom design for your services and work</li><li>Contact details and a simple inquiry</li><li>Page title, search description and image descriptions</li></ul>
+  </div>
+  <div class="jump">
+    <strong>Inside Sombra Studio</strong>
+    <a href="#demo/landing/project">Tour Juniper House</a>
+    <a href="#demo/landing/services">See the studio’s services</a>
+    <a href="#demo/landing/inquiry">Preview a project inquiry</a>
+  </div>
+</section>
+<section class="inside" id="inside-business" aria-labelledby="business-goal" hidden>
+  <div><span class="eyeline">Tier 2 · Five pages</span><h3 id="business-goal">Turn questions into inquiries.</h3>
+    <p>Help customers find a service, see the work and tell you what they need.</p>
+    <ul><li>Dedicated service, work, about and contact pages</li><li>Service-specific forms, gallery and embedded video</li><li>Local search optimization and visitor analytics setup</li></ul>
+  </div>
+  <div class="jump">
+    <strong>Inside Good Mud</strong>
+    <a href="#demo/business/services?section=finder">Find a grooming service</a>
+    <a href="#demo/business/work?section=gallery">Filter the dog gallery</a>
+    <a href="#demo/business/about?section=film">Watch the grooming film</a>
+    <a href="#demo/business/contact?section=visit">Plan a first visit</a>
+    <button class="sample-link" type="button" data-report="visitors">Preview visitor analytics <span aria-hidden="true">↗</span></button>
+  </div>
+</section>
+<section class="inside" id="inside-professional" aria-labelledby="professional-goal" hidden>
+  <div><span class="eyeline">Tier 3 · 10–20 pages</span><h3 id="professional-goal">Plan a project before the first call.</h3>
+    <p>Everything in Tier 2, plus one custom interactive feature built around a decision your customers make.</p>
+    <ul><li>Art direction, illustration, logo animation and copy help</li><li>Campaign landing page and one Google Ads campaign launch</li><li>Keyword and competitor research, search monitoring, conversion tracking and a monthly report</li></ul>
+    <small>Ad spend and ongoing campaign management are separate.</small>
+  </div>
+  <div class="jump">
+    <strong>Inside Undertow</strong>
+    <a href="#demo/professional/plan">Build a production brief</a>
+    <a href="#demo/professional/campaign">Turn the 3D film box</a>
+    <a href="#demo/professional/atlas">Explore the location atlas</a>
+    <a href="#demo/professional/lab">Try the color lab</a>
+    <a href="#demo/professional/screening">Enter the screening room</a>
+  </div>
+  <div class="bespoke">
+    <label for="industry">Choose a business for an example</label>
+    <select id="industry">
+      <option>Film studio</option><option>Home builder</option><option>Landscaper</option><option>Wedding venue</option><option>Car dealership</option><option>Real estate agency</option><option>Remodeler</option><option>Hotel</option>
+    </select>
+    <p id="concept" aria-live="polite"></p>
+  </div>
+  <button class="sample-link" type="button" data-report="inquiries">Preview a monthly report <span aria-hidden="true">↗</span></button>
+</section>
+<details class="compare-tiers" id="differences">
+  <summary><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="14" width="6" height="11" rx="1.5"/><rect x="11" y="9" width="6" height="16" rx="1.5"/><rect x="20" y="3" width="6" height="22" rx="1.5" fill="#ffb27e"/></svg>Compare all three tiers</summary>
+  <table aria-label="Website features by tier">
+    <thead><tr><th scope="col">Features</th><th scope="col">Tier 1</th><th scope="col">Tier 2</th><th scope="col">Tier 3</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Best for</th><td>Introductions</td><td>Service inquiries</td><td>New business campaigns</td></tr>
+      <tr><th scope="row">Custom pages</th><td>1</td><td>5</td><td>10–20</td></tr>
+      <tr><th scope="row">Customer contact</th><td>Basic inquiry</td><td>Service-specific forms</td><td>Guided project briefs</td></tr>
+      <tr><th scope="row">Creative work</th><td>Custom layout and imagery</td><td>Gallery and embedded video</td><td>Art direction, motion and copy support</td></tr>
+      <tr><th scope="row">Search visibility</th><td>Search basics</td><td>Local and on-page SEO</td><td>Keyword research and search monitoring</td></tr>
+      <tr><th scope="row">Measurement</th><td>—</td><td>Visitor analytics setup</td><td>Conversion tracking and monthly reports</td></tr>
+      <tr><th scope="row">Custom interactive feature</th><td>—</td><td>—</td><td>One planner, estimator or similar tool</td></tr>
+      <tr><th scope="row">Advertising</th><td>—</td><td>—</td><td>Landing page and one Google Ads launch</td></tr>
+      <tr><th scope="row">Monthly revisions</th><td>1</td><td>5</td><td>10</td></tr>
+    </tbody>
+  </table>
+  <p>Photography, paid stock, ad spend and ongoing ad management are separate. Bookings, stores and portals are <a href="#apps">custom web apps</a>.</p>
+</details>
 <p class="included">All tiers include mobile design, hosting, domain setup and two rounds of revisions before launch.</p>
 </section>
 <section id="apps" aria-labelledby="app-title"><div class="bound">
@@ -87,9 +156,23 @@
 </section>
 </main>
 <footer class="end"><div class="bound"><a class="hwlogo" href="#top" aria-label="Back to top"><img width="54" height="31" src="highwest.svg?v=2" alt=""><span>HighWest<small>Solutions</small></span></a><p>Demos only. No real bookings, orders or payments.</p><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="report" aria-labelledby="report-title">
+  <div class="sheet">
+    <div class="report-top"><span class="eyeline">Tier 3 · Fictional data</span><button id="hide-report" type="button">Close ×</button></div>
+    <h2 id="report-title">Undertow <em>in review</em></h2>
+    <p>Sample figures only.</p>
+    <div class="report-top"><h3>Inquiries by source</h3><select aria-label="Report month" id="month"><option>May</option><option>June</option><option selected>July</option></select></div>
+    <div id="numbers" aria-live="polite"></div>
+    <details><summary>Example search &amp; campaign plan</summary>
+    <p>Someone searching for “outdoor brand film production” is likely choosing a crew. Send them to a focused page with relevant work and a project planner.</p>
+    <p>Compare which services, formats and timelines competing studios explain. Test an estimated production schedule beside the brief and measure completed inquiries.</p>
+    <div class="sample-ad"><small>Sample search ad · Undertow</small><a href="#demo/professional/campaign">Outdoor brand films | Plan a shoot ↗</a><p>Launch your gear with a short film and two social cuts. See the estimated crew and schedule before you inquire.</p></div>
+    <p>See the <a href="professional/media/launch.jpg" target="_blank" rel="noopener">campaign graphic</a> and the <a href="professional/media/social.jpg" target="_blank" rel="noopener">studio graphic</a> for sharing on social media.</p>
+    </details>
+  </div>
+</dialog>
 <dialog id="demo" aria-labelledby="demo-title"><div class="demo-head"><strong id="demo-title"></strong><span class="notice">Demo · Use fictional details</span><button id="exit">Close ×</button></div><div id="stage"></div></dialog>
 <dialog id="list" aria-labelledby="list-title"><div class="sheet"><div class="chapter"><h2 id="list-title">My shortlist</h2><button id="dismiss">Close ×</button></div><p id="list-help"></p><ul id="saved"></ul>
 <div class="share"><button id="copy">Copy brief</button><button id="link">Copy link</button><button id="back">Browse ideas</button></div><p id="message" role="status"></p><textarea id="manual" readonly aria-label="Copy the selected text" hidden></textarea>
 </div></dialog>
 </body></html>
-

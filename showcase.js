@@ -2,9 +2,9 @@
   'use strict';
   const $=s=>document.querySelector(s);
   const samples=[
-    ['landing','Sombra Studio','Tier 1','1 page','Show your services and collect inquiries.','sombra/index.html'],
-    ['business','Good Mud','Tier 2','5 pages','Add contact forms, video and SEO.','business/index.html'],
-    ['professional','Undertow','Tier 3','10–20 pages','Add animation, search monitoring and Google Ads setup.','professional/index.html'],
+    ['landing','Sombra Studio','Tier 1','1 page','Introduce your business and give customers a way to reach you.','sombra/index.html'],
+    ['business','Good Mud','Tier 2','5 pages','Help customers choose a service, see your work and ask for a quote.','business/index.html'],
+    ['professional','Undertow','Tier 3','10–20 pages','Let visitors plan a project. See which campaigns bring in inquiries.','professional/index.html'],
     ['booking','Limone','Online bookings','','Choose a date, party size and dinner time.'],
     ['store','Daybreak','Online store','','Choose a roast and preview checkout.'],
     ['portal','Forma','Client portal','','Review a floor plan and request a change.']
@@ -16,7 +16,7 @@
     business:'<img src="business.webp" width="1080" height="680" alt="Good Mud dog grooming website">',
     professional:'<video autoplay muted loop playsinline preload="metadata" poster="professional/media/salt1-sm.webp" aria-hidden="true"><source src="professional/media/salt.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)"><source src="professional/media/salt.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)"></video><img class="crest" src="professional/crest.svg" alt="">'
   };
-  const demo=$('#demo'),stage=$('#stage'),list=$('#list');
+  const report=$('#report'),demo=$('#demo'),stage=$('#stage'),list=$('#list');
   for(const [id,name,title,pages,body,url] of samples){
     const target='#demo/'+id, text=(url?'View ':'Try ')+name;
     const el=document.createElement('article');
@@ -30,7 +30,7 @@
   const reel=$('.reel video'),toggle=$('#motion'),motion=matchMedia('(prefers-reduced-motion: reduce)');
   let enabled=!motion.matches,inView=false;
   function playback(){
-    if(!enabled||!inView||document.hidden||demo.open||list.open){reel.pause();return}
+    if(!enabled||!inView||document.hidden||demo.open||list.open||report.open){reel.pause();return}
     if(!reel.currentSrc&&reel.querySelector('[media]')&&motion.matches){
       reel.querySelectorAll('source').forEach(s=>s.removeAttribute('media'));reel.load();
     }
@@ -47,17 +47,23 @@
   motion.onchange=()=>{enabled=!motion.matches;playback()};
   new IntersectionObserver(([e])=>{inView=e.isIntersecting;playback()}).observe(reel);
   document.addEventListener('visibilitychange',playback);
-  for(const d of [demo,list])d.addEventListener('toggle',playback);
+  for(const d of [demo,list,report])d.addEventListener('toggle',playback);
 
   const mudPages={'Home':'index','Services':'services','Our Work':'work','About':'about','Contact':'contact'};
   const services=new Set(['bath-brush','full-groom','tidy-up','de-shedding','puppy-introduction','nail-trim']);
+  const sections=new Set([...services,'finder','gallery','details','film','visit','inquiry']);
+  const experiences=new Set(['atlas','lab','plan','screening','campaign','services','films','contact','process','studio','journal','salt','loam','drift','beacon','breath','mesa']);
   function mudURL(route){
     const [page,search]=route.split('?');
     const name=Object.entries(mudPages).find(([k,v])=>k===page||v===page||encodeURIComponent(k)===page)?.[1]||'index';
     const q=new URLSearchParams(search),svc=q.get('service'),sec=q.get('section');
-    return 'business/'+name+'.html'+(services.has(svc)?'?service='+svc:'')+(services.has(sec)?'#'+sec:'');
+    return 'business/'+name+'.html'+(services.has(svc)?'?service='+svc:'')+(sections.has(sec)?'#'+sec:'');
   }
-  let active;
+  let active,source;
+  $('#websites').addEventListener('click',e=>{
+    const link=e.target.closest('.jump a');
+    if(link)source=link;
+  });
   function exit(){
     const useApps=!byId.get(active)?.[5];
     history.replaceState(null,'',useApps?'#apps':'#websites');
@@ -66,7 +72,10 @@
   function closeStage(){
     if(!demo.open)return;
     demo.close();stage.replaceChildren();
-    document.querySelector('a.try[href="#demo/'+active+'"]')?.focus({preventScroll:true});
+    const previous=source||document.querySelector('a.try[href="#demo/'+active+'"]');
+    previous?.focus({preventScroll:true});
+    if(previous?.getBoundingClientRect().top>innerHeight)previous.scrollIntoView({block:'center'});
+    source=null;
     active=null;
   }
   demo.oncancel=e=>{e.preventDefault();exit()};
@@ -82,7 +91,11 @@
       const f=document.createElement('iframe');
       f.title=name+' website example';
       f.allow='autoplay; fullscreen';
-      f.src=id==='business'?mudURL(page):url;
+      let path=url;
+      if(id==='business')path=mudURL(page);
+      if(id==='professional'&&experiences.has(page))path='professional/'+page+'.html';
+      if(id==='landing'&&['project','services','inquiry'].includes(page))path+='#sombra-'+page;
+      f.src=path;
       stage.append(f);
     }else window.mountDemo(stage,id);
   }
@@ -93,7 +106,8 @@
     if(['undertow-close','goodmud-close','sombra-close'].includes(data?.type)){exit();return}
     if(active!=='business'||data?.type!=='goodmud-navigation'||!Object.hasOwn(mudPages,data.page))return;
     const qs=new URLSearchParams();
-    for(const key of ['section','service']) if(services.has(data[key]))qs.set(key,data[key]);
+    if(sections.has(data.section))qs.set('section',data.section);
+    if(services.has(data.service))qs.set('service',data.service);
     const hash='#demo/business/'+mudPages[data.page]+(qs.size?'?'+qs:'');
     if(location.hash===hash)route();else location.hash=hash;
   });

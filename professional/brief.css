@@ -1,0 +1,552 @@
+/* The contact sheet and the moving print share a production ticket. */
+.planner {
+  --faint: 1px solid #faefd863;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 26px 7vw;
+  align-items: start;
+  align-content: center;
+  overflow: clip;
+  padding-block: max(124px, 9vw) max(52px, 5vw);
+}
+.planner .projection {
+  opacity: 0.2;
+}
+.choices .label {
+  margin-bottom: 16px;
+}
+.choices .label:before {
+  background: var(--acid);
+}
+.choices h1 {
+  font-size: clamp(60px, 7.2vw, 150px);
+  margin-bottom: 0.21em;
+}
+.choices p {
+  max-width: 37ch;
+  font-size: clamp(16px, 1.25vw, 22px);
+  margin: 0;
+}
+.presets {
+  grid-column: 1;
+}
+.chooser {
+  border-top: var(--faint);
+}
+.chooser summary {
+  padding-block: 1em;
+}
+.chooser strong {
+  font-size: clamp(25px, 2.1vw, 42px);
+}
+.chooser button {
+  gap: 8px;
+  padding: 12px;
+  font-size: clamp(15px, 1.1vw, 19px);
+}
+.chooser button:focus-visible {
+  outline-offset: -4px;
+  outline-color: currentColor;
+}
+.chooser button.suggested span:after {
+  content: " / Suggested";
+  font: var(--mono);
+  text-transform: uppercase;
+}
+.presets fieldset {
+  padding: 0;
+  margin: 1.2em 0 0;
+  border: 0;
+  min-width: 0;
+}
+.presets legend {
+  color: var(--acid);
+  font: var(--mono);
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  padding: 0;
+  margin-bottom: 10px;
+}
+.grade-select,
+.editions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.editions {
+  grid-template-columns: repeat(3, 1fr);
+}
+.presets label {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+}
+.presets input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+  margin: 0;
+}
+.presets label span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  width: 100%;
+  border: var(--faint);
+  font-weight: 600;
+  font-size: clamp(13px, 1vw, 18px);
+  line-height: 1.2;
+  padding: 12px 5px;
+  transition:
+    color 0.16s,
+    background 0.16s,
+    border-color 0.16s;
+}
+.presets input:focus-visible + span {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+.presets label:hover span {
+  border-color: var(--paper);
+}
+.presets input:checked + span {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--paper);
+}
+.grade-select i {
+  width: 80%;
+  height: 16px;
+  background: linear-gradient(90deg, var(--palette));
+  mask: repeating-linear-gradient(
+    90deg,
+    black 0 calc(25% - 2px),
+    transparent calc(25% - 2px) 25%
+  );
+}
+.editions small {
+  font-size: clamp(10px, 0.8vw, 14px);
+  letter-spacing: 0;
+}
+.lab-jump {
+  font-size: 14px;
+  display: inline-block;
+  margin-top: 12px;
+  padding: 2px 0 4px;
+  border-bottom: 1px solid var(--acid);
+}
+.lab-jump span,
+.apply-look span {
+  color: var(--acid);
+}
+.apply-look {
+  margin-top: 18px;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 5px;
+}
+.lab-jump:hover,
+.apply-look:hover {
+  color: var(--acid);
+}
+.ticket {
+  grid-column: 2;
+  grid-row: 1/3;
+  top: 18px;
+  margin: 0;
+  padding: clamp(19px, 2vw, 42px);
+}
+.ticket-head {
+  margin-bottom: 15px;
+}
+.matte {
+  aspect-ratio: 16/9;
+}
+.aperture {
+  clip-path: inset(12.81% 0);
+}
+[data-format="landscape"] .aperture {
+  clip-path: none;
+}
+[data-format="portrait"] .aperture {
+  clip-path: inset(0 34.18%);
+}
+.ticket .aperture video {
+  filter: var(--treatment);
+}
+.ticket .aperture:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tint);
+}
+.film-scale {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 11px;
+}
+.film-scale i {
+  flex: 1;
+  height: 10px;
+  background:
+    repeating-linear-gradient(
+      to right,
+      currentColor 0 1px,
+      transparent 1px 40px
+    ),
+    repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 8px)
+      left center / 100% 5px no-repeat;
+  opacity: 0.7;
+}
+.ticket-foot {
+  margin: 1.1em 0 0;
+  padding-top: 1em;
+}
+.ticket-foot p {
+  margin: 0.2em 0 1em;
+  font-size: clamp(16px, 1.12vw, 21px);
+  line-height: 1.37;
+}
+.ticket-foot > small {
+  color: #934020;
+}
+#estimate dl {
+  display: grid;
+  grid-template-columns: 0.85fr 1.3fr 0.8fr 1.05fr;
+  margin: 0;
+  padding-top: 1em;
+  border-top: var(--rule);
+}
+#estimate dt,
+#summary dt {
+  font: var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#estimate dt {
+  letter-spacing: 0;
+}
+#estimate dd {
+  font: 400 clamp(29px, 3vw, 60px)/1 Anton;
+  margin: 0.15em 0 0;
+}
+.day-strip {
+  display: grid;
+  height: 7px;
+  margin: 18px 0 6px;
+}
+.day-strip i:nth-child(1) {
+  background: #b0552c;
+}
+.day-strip i:nth-child(2) {
+  background: #297470;
+}
+.day-strip i:nth-child(3) {
+  background: var(--ink);
+}
+#carry {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  font-size: clamp(16px, 1.2vw, 22px);
+}
+.estimate-note {
+  display: block;
+  margin-top: 14px;
+  font-size: clamp(12px, 0.94vw, 16px);
+}
+.brief {
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  padding-top: max(125px, 9vw);
+}
+.brief .request h1 {
+  font-size: clamp(66px, 9.2vw, 175px);
+}
+.request .studio-mail {
+  font: var(--mono);
+  margin-top: 2.5em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.request .link {
+  border-bottom: 1px solid var(--acid);
+  padding-bottom: 4px;
+}
+.request .link:hover {
+  color: var(--acid);
+}
+.brief form,
+#summary {
+  padding: clamp(22px, 3vw, 60px);
+  border: 1px solid #faefd845;
+  color: var(--paper);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 22px;
+}
+.fields label {
+  margin: 0;
+}
+.brief label {
+  font-size: 15px;
+}
+.brief input,
+.brief select,
+.brief textarea {
+  font-size: 16px;
+  min-height: 45px;
+  color: white;
+}
+.brief select {
+  background: var(--ink);
+  text-overflow: ellipsis;
+}
+.brief textarea {
+  display: block;
+  resize: vertical;
+  line-height: 1.45;
+}
+.brief textarea::placeholder {
+  color: #b7c5bf;
+}
+.production {
+  margin-top: 1.6em;
+  border-block: 1px solid #faefd85a;
+}
+.production summary {
+  display: grid;
+  position: relative;
+  list-style: none;
+  padding: 14px 30px 14px 0;
+  gap: 5px;
+  cursor: pointer;
+}
+.production summary:after {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 26px;
+  content: "+";
+}
+.production[open] summary:after {
+  content: "−";
+}
+.production .fields {
+  padding: 10px 0 20px;
+}
+.production summary small,
+#summary small,
+#summary dt {
+  color: var(--acid);
+}
+#scale {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+.brief button {
+  min-height: 48px;
+}
+.brief button:hover {
+  background: var(--paper);
+}
+#summary h2 {
+  font-size: clamp(34px, 4vw, 78px);
+  margin-top: 10px;
+}
+#summary dl {
+  border-top: 1px solid #faefd85a;
+  margin: 24px 0 0;
+}
+#summary dt {
+  margin-top: 14px;
+}
+#summary dd {
+  margin: 3px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#summary p {
+  font-size: 15px;
+  margin-bottom: 0;
+}
+#summary .brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+#summary button {
+  margin: 0;
+}
+#summary button:not(:first-child) {
+  border: 1px solid #faefd875;
+  background: transparent;
+  color: inherit;
+}
+#summary button:not(:first-child):hover {
+  border-color: var(--acid);
+  color: var(--acid);
+}
+#feedback:empty {
+  display: none;
+}
+/* Keep the motion control clear of narrow form and preview controls. */
+body.still:not(.index, .screening) .pause {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 0;
+  border-radius: 50%;
+}
+body.still .pause:before {
+  content: "▶";
+  font: 16px Arial;
+}
+@media (max-width: 1080px) {
+  body:is(.plan, .contact) .pause {
+    position: absolute;
+    top: calc(max(124px, 9vw) - 12px);
+    left: calc(42% - 44px);
+  }
+  body.contact .pause {
+    left: calc(33% - 44px);
+  }
+}
+@media (min-width: 741px) and (max-width: 1040px) {
+  .planner {
+    gap: 20px 4vw;
+  }
+  .choices h1 {
+    font-size: 7.6vw;
+  }
+  .editions,
+  .grade-select {
+    gap: 4px;
+  }
+  .grade-select label span {
+    padding: 10px 2px;
+    font-size: 12px;
+  }
+  .brief {
+    gap: 2.5vw;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  }
+  .fields {
+    gap: 14px;
+  }
+  .brief .request h1 {
+    font-size: 8.4vw;
+  }
+}
+@media (max-width: 740px) {
+  .lab .lab-intro .label {
+    margin-bottom: 30px;
+  }
+  body:is(.plan, .contact, .lab) .pause {
+    position: absolute;
+    left: auto;
+    right: var(--g);
+    top: 89px;
+  }
+  .planner,
+  .brief {
+    grid-template-columns: 100%;
+    padding-top: 105px;
+    gap: 20px;
+  }
+  .choices h1 {
+    font-size: 14vw;
+  }
+  .ticket {
+    display: contents;
+  }
+  .ticket-face {
+    grid-row: 2;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 8px 10px;
+  }
+  .ticket-face .matte {
+    width: min(100%, 40svh);
+    margin: auto;
+  }
+  .ticket-head {
+    margin-bottom: 8px;
+  }
+  .film-scale {
+    margin-top: 8px;
+  }
+  .presets :is(button, summary, input, a, label) {
+    scroll-margin-top: calc(22.5svh + 85px);
+  }
+  .ticket-foot {
+    background: var(--paper);
+    color: var(--ink);
+    margin: 0;
+    padding: 18px;
+    border-top: 0;
+  }
+  .grade-select label span {
+    font-size: 12px;
+    line-height: 1.1;
+    padding-inline: 2px;
+  }
+  .chooser summary {
+    padding-block: 12px;
+  }
+  .brief .request h1 {
+    font-size: 13.5vw;
+  }
+  .brief .request h1 br {
+    display: none;
+  }
+  .brief:after {
+    background: linear-gradient(130deg, #021515ce, #0315164d);
+  }
+  .brief .request p {
+    margin: 0.8em 0;
+  }
+  .brief .request .studio-mail {
+    margin-top: 16px;
+  }
+  .brief form,
+  #summary {
+    padding: 20px;
+  }
+  .brief form > p:first-child {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 480px) {
+  .brief .fields {
+    grid-template-columns: 1fr;
+  }
+  .brief input,
+  .brief select {
+    padding: 6px 0;
+  }
+  #estimate dt {
+    font-size: 10px;
+  }
+}
+@media (max-width: 740px) and (max-height: 610px) {
+  .ticket-face {
+    position: relative;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .presets label span,
+  .aperture {
+    transition: none;
+  }
+}

@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   const header = document.querySelector("header"),
     mobile = header.querySelector(".menu");
   const groups = [...header.querySelectorAll(".trigger")];
@@ -113,60 +113,6 @@
           .forEach((a, n) => (a.hidden = n !== i));
       }),
   );
-  const picks = [...document.querySelectorAll(".chooser")];
-  const plan = document.getElementById("carry");
-  function configure() {
-    const values = new URLSearchParams();
-    for (const pick of picks)
-      values.set(
-        pick.dataset.key,
-        pick.querySelector("[aria-pressed=true]").dataset.value,
-      );
-    const id = values.get("film"),
-      format = values.get("format");
-    plan.href = "contact.html?" + values;
-    document
-      .querySelectorAll(".aperture video")
-      .forEach((v) => (v.hidden = v.dataset.src !== id));
-    document.querySelector(".ticket").dataset.format = format;
-    document.querySelector(".ticket-head span").textContent =
-      document.querySelector(
-        "[data-key=format] [aria-pressed=true] small",
-      ).textContent;
-    document.querySelector(".ticket-foot p").textContent =
-      document.querySelector(
-        "[data-key=format] [aria-pressed=true]",
-      ).dataset.note;
-  }
-  if (plan) configure();
-  picks.forEach((pick) => {
-    pick.ontoggle = () => {
-      if (pick.open)
-        picks.forEach((p) => {
-          if (p !== pick) p.open = false;
-        });
-    };
-    pick.querySelectorAll("button").forEach(
-      (b) =>
-        (b.onclick = () => {
-          pick
-            .querySelectorAll("button")
-            .forEach((el) => el.setAttribute("aria-pressed", el === b));
-          pick.querySelector("strong").textContent =
-            b.querySelector("span").textContent;
-          pick.open = false;
-          pick.querySelector("summary").focus({ preventScroll: true });
-          configure();
-        }),
-    );
-    pick.onkeydown = (e) => {
-      if (e.key === "Escape" && pick.open) {
-        e.stopPropagation();
-        pick.open = false;
-        pick.querySelector("summary").focus();
-      }
-    };
-  });
   const clean = document.querySelector(".clean");
   if (clean)
     clean.onclick = () => {

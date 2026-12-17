@@ -1,4 +1,4 @@
-﻿[hidden] {
+[hidden] {
   display: none !important;
 }
 :root {
@@ -1020,4 +1020,51 @@ body:not([data-world="salt"]) .crest .gulls {
     font-size: 10px;
     padding: 0 9px;
   }
+}
+
+/* Campaign invitation and wave signature */
+.campaign-banner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 7vw;
+  padding: 6vw var(--g);
+  color: var(--paper);
+  background: var(--ink);
+  overflow: hidden;
+}
+.campaign-banner strong {
+  display: block;
+  text-transform: uppercase;
+  font: 400 clamp(55px, 7.8vw, 178px)/1 Anton, sans-serif;
+  letter-spacing: -.025em;
+}
+.campaign-banner .label {color:var(--acid)}
+.campaign-banner .link {margin-top:26px}
+.print-stack {display:grid;place-items:center}
+.print-stack img {
+  grid-area:1/1; width:60%;border:clamp(5px,.65vw,15px) solid var(--paper);
+  box-shadow: 0 9px 22px #03121155;
+  transform: translateY(-3%) rotate(-4deg);
+}
+.print-stack img:first-child {transform:translate(-34%,6%) rotate(-17deg)}
+.print-stack img:nth-child(2) {transform:translate(29%,5%) rotate(16deg)}
+@media(max-width: 680px){
+  .campaign-banner {grid-template-columns:1fr;gap:55px;padding:62px 9vw}
+  .campaign-banner strong {font-size:14vw}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes break-wave { 0%,100% {transform:translateX(0)} 50%{transform:translateX(8%)} }
+  @keyframes trace-wave {from{stroke-dasharray:0 80} to{stroke-dasharray:80 80}}
+  .brand svg path {animation:break-wave .7s var(--ease) both}
+  .brand:is(:hover,:focus-visible) svg path {animation:trace-wave .65s var(--ease) both}
+  .brand svg path:nth-child(2) {animation-delay:.1s}
+  .brand svg path:nth-child(3) {animation-delay:.2s}
+  .print-stack img {transition:transform .55s var(--ease)}
+  .campaign-banner:hover img:first-child {transform:translate(-44%,3%) rotate(-22deg)}
+  .campaign-banner:hover img:nth-child(2) {transform:translate(39%,2%) rotate(22deg)}
+  .campaign-banner:hover img:last-child {transform:translateY(-6%) rotate(3deg)}
+  .brand svg {overflow:visible}
+  @keyframes roll-in {from {opacity:.72; transform:translateY(4px)}}
+  main {animation:roll-in .32s var(--ease)}
 }

@@ -8,6 +8,7 @@ if (window.parent !== window) {
     "contact.html": "Contact",
   };
   const services = new Set(["bath-brush","full-groom","tidy-up","de-shedding","puppy-introduction","nail-trim"]);
+  const sections = new Set([...services, "finder", "gallery", "details", "visit", "inquiry", "film"]);
   document.addEventListener("click", (event) => {
     const link = event.target.closest("a");
     if (
@@ -44,7 +45,7 @@ if (window.parent !== window) {
         type: "goodmud-navigation",
         page,
         service: services.has(service) ? service : "",
-        section: services.has(section) ? section : "",
+        section: sections.has(section) ? section : "",
       },
       location.protocol === "file:" ? "*" : location.origin,
     );

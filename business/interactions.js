@@ -33,7 +33,8 @@ document.querySelectorAll("[data-comparison]").forEach((comparison) => {
 
 const viewer = document.querySelector(".gm-viewer");
 if (viewer) {
-  const links = [...document.querySelectorAll("[data-viewer]")];
+  const photos = [...document.querySelectorAll("[data-viewer]")];
+  let links;
   let current = 0;
   let returnFocus;
   let oldOverflow = "";
@@ -51,13 +52,16 @@ if (viewer) {
     viewer.querySelector(".gm-viewer-count").textContent =
       `${current + 1} / ${links.length}`;
   }
-  links.forEach((link, index) => {
+  photos.forEach((link) => {
     // The native link remains useful without scripting, regardless of derivative width.
     link.href = link.querySelector("img").getAttribute("src");
     link.addEventListener("click", (event) => {
       event.preventDefault();
       returnFocus = link;
-      showPhoto(index);
+      const group = link.closest(".gm-studies.is-filtered");
+      links = photos.filter((item) => (!group || group.contains(item)) && !item.closest("[hidden]"));
+      viewer.querySelectorAll("[data-next], [data-previous]").forEach((button) => button.hidden = links.length === 1);
+      showPhoto(links.indexOf(link));
       oldOverflow = document.documentElement.style.overflow;
       document.documentElement.style.overflow = "hidden";
       viewer.showModal();
@@ -74,7 +78,7 @@ if (viewer) {
     .querySelector("[data-next]")
     .addEventListener("click", () => showPhoto(current + 1));
   viewer.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    if (links.length > 1 && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
       event.preventDefault();
       showPhoto(current + (event.key === "ArrowLeft" ? -1 : 1));
     }
@@ -120,6 +124,7 @@ if (form) {
       ["Service", service.selectedOptions[0].text],
       ["Additional information", form.elements.message.value || "None added"],
     ];
+    if (form.elements.quiet.checked) values.push(["Arrival", "A quieter handoff requested"]);
     const list = preview.querySelector("dl");
     list.replaceChildren();
     values.forEach(([label, value]) => {
