@@ -10,50 +10,9 @@
     arrow:'M3 12h18m-7-7 7 7-7 7', back:'M20 12H4m7-7-7 7 7 7',bag:'M4 7h16l1 14H3L4 7m4 2V6a4 4 0 0 1 8 0v3',
     check:'M4 12l5 5L20 6', clock:'M12 6v6l4 2M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
     map:'M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3ZM9 2v17M15 5v17',file:'M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6M9 17h4',
-    pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
     edit:'M4 20l1-5L17 3l4 4L9 19ZM14 6l4 4'
   }[name]}"/></svg>`;
 
-  // Switchback. Four planes of trees lead the eye from the trail down into the valley.
-  function landscape(twilight=false) {
-    const id=uid();
-    const [sky,peak,haze,mid,pine,light,stone]=twilight?
-      ['#ffba83','#996473','#bc7a7d','#633e59','#352d46','#ffef90','#ff8753']:
-      ['#b9e5dd','#52928d','#8cbdaf','#216864','#073b39','#ffdc65','#ee8453'];
-    const trees=(x,y,n,step,scale,slope,fill)=>`<g fill="${fill}">${repeat(n,i=>`<use href="#${id}pine" transform="translate(${x+i*step} ${Math.round(y+i*slope+Math.sin(i*.4)*4)}) scale(${(scale*(.4+.6*Math.abs(Math.sin(i*123.4+.8)))).toFixed(2)})"/>`)}</g>`;
-    return art(900,600,"Illustration of a hiker above a turquoise river in a sunlit mountain valley",`
-      <defs>
-        <linearGradient id="${id}sky" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset=".55" stop-color="#fff5cd"/></linearGradient>
-        <path id="${id}pine" d="M-2 0V-15L-19-10 -11-19 -23-16 -13-28 -18-26 -9-37 -15-32 -9-45 -16-44 -7-55 -12-53 -5-65 -8-62 0-90 7-63 4-66 13-51 7-54 16-40 10-42 18-27 11-30 23-16 13-19 19-10 2-15 2 0Z"/>
-      </defs>
-      <rect width="900" height="600" fill="url(#${id}sky)"/>
-      <circle fill="${light}" cx="591" cy="180" r="122"/>
-      <g fill="#fff8df"><path d="M0 114Q60 85 105 106Q150 58 222 99Q280 98 285 116L397 124H0ZM0 143H210L127 150H0ZM900 73Q860 78 828 97Q770 75 722 115L616 120H900ZM900 137H581L790 146H900Z"/>
-      <path d="M471 169H753L689 178H539Z"/></g>
-      <path fill="${haze}" d="M0 206 118 158 164 176 257 127 428 241 611 161 672 204 748 155 900 210V424H0Z"/>
-      <path fill="${peak}" d="M0 217 155 262 205 207 253 216 341 135 370 136 399 113 432 128 455 165 474 163 551 241 676 171 709 200 828 122 900 115V411H0Z"/>
-      <path fill="#fff6d8" d="M180 250 205 207 253 216 341 135 370 136 399 113 432 128 455 165 474 163 551 241 472 190 486 218 449 193 437 158 428 170 395 128 366 181 374 154 339 169 309 205 311 182 261 224 209 216ZM655 184 676 171 709 200 683 189 682 196ZM710 203 828 122 899 115 840 137 833 160 822 144 778 183 787 162Z"/>
-      <path fill="${mid}" d="M204 301 270 248 249 269 331 203 302 249 389 157 361 208 389 188 370 225 420 161 455 239 429 221 516 295 572 290 656 204 611 281 679 238 668 270 800 180 858 128 841 174 900 153V408H0V272Z"/>
-      <path fill="${haze}" d="M0 286Q277 247 449 317Q579 282 779 301L900 349V448H0Z"/>
-      <path fill="#fcf3ce" d="M341 294H634L515 302ZM453 310H787L700 318Z"/>
-      <path fill="${mid}" d="M0 171Q149 276 267 294L451 348 501 352Q696 285 900 213V600H0Z"/>
-      ${trees(0,209,53,8,.59,2.8,mid)}${trees(573,334,42,8,.65,-2.5,mid)}
-      <path fill="#5bc7b5" d="M412 346Q545 348 603 358T475 384Q351 399 391 410Q467 432 670 437Q830 461 418 511L150 478Q166 446 319 439Q438 432 327 417Q278 392 460 377T412 346"/>
-      <path fill="#fcf3ca" d="M411 349Q627 354 560 366Q475 383 402 385Q508 373 518 367L429 365 511 361ZM608 447Q721 462 478 489L564 463 422 458ZM324 404Q345 423 501 431L423 432Q306 422 324 404M402 424H534L460 429Z"/>
-      <path fill="${pine}" d="M0 298Q132 332 309 432L470 532 754 419 900 332V600H0Z"/>
-      ${trees(2,345,25,12,.88,3.8,pine)}${trees(688,462,22,12,1.28,-4.9,pine)}
-      <g class="ha-cliff"><path fill="${stone}" d="M0 546 191 505 289 465 460 454 511 473 558 469 607 503 587 519 682 548 856 600H0Z"/>
-      <path fill="#ffd491" d="M200 503 292 464 462 453 511 473 461 469 370 475 394 463 309 472ZM534 481 558 470 604 503Z"/>
-      <path fill="${pine}" d="M0 600V501L165 496 271 522 401 495 337 533 462 520 426 548 547 516 524 556 615 547 802 488 900 478V600Z"/>
-      ${trees(24,517,6,29,2.5,-3,pine)}${trees(808,558,4,34,2.7,-8,pine)}
-      <g transform="translate(449 455)" fill="${pine}">
-        <path d="M-10-49 14-49 21-22 20-3 27 1 14 2 9-20 4-31 -4-18 -15 3 -27 3 -21-4 -14-26Z"/>
-        <path fill="#fc7734" stroke="${pine}" stroke-width="3" d="M-13-82 8-87 16-76 24-57 35-61 38-54 20-47 12-58 14-42 -12-45 -19-68Z"/>
-        <path d="M0-85 -4-94 1-100 12-98 14-93 21-91 13-90 11-82Z M-22-77Q-23-84-12-85L-6-84 -2-53 -8-47 -24-51Z"/>
-        <path stroke="${pine}" stroke-width="3" d="M36-66 46 1"/>
-      </g></g>
-      <g fill="none" stroke="${pine}" stroke-width="3"><path d="M270 67q13-1 21 9q6-13 19-16M305 87q10-1 16 7q4-9 13-12M514 219q10-1 16 7q4-9 13-12"/></g>`);
-  }
   const coffees = [
     ['Red Mesa', 'Medium', 'Caramel, cherry & milk chocolate', 19, '#fa654c','#ffd895','#883831'],
     ['Honeycomb', 'Light', 'Jasmine, apricot & wild honey', 22, '#ffcd53','#fff3cb','#994b26'],
@@ -106,56 +65,202 @@
       <g fill="white" text-anchor="middle" font-family="monospace" font-size="13"><text x="247" y="74">4.20</text><text x="480" y="74">4.80</text><text x="680" y="74">3.00</text><text x="840" y="49">N</text><text x="282" y="251">STUDIO</text><text x="685" y="270">BEDROOM</text><text x="235" y="425">GUEST</text><text x="495" y="502">TERRACE</text></g>
       <g fill="white" font-family="monospace" font-size="15" letter-spacing="2"><text x="40" y="45">FORMA / 04</text><text x="40" y="570">A.101</text><text x="758" y="570">1 : 100</text></g>`)
   }
-  window.demoArt = id => ({booking:landscape,store:coffeeArt,portal:planArt})[id]();
+  window.demoArt = id => ({store:coffeeArt,portal:planArt})[id]();
 
   const button=(attrs,text,cls='')=>`<button type="button" ${attrs} class="${cls}">${text}</button>`;
   const go=(id,text,cls='')=>button('data-act="'+id+'"',text,cls);
   const choice=(key,i,active,label)=>button(`data-act="${key}" data-value="${i}" aria-pressed="${active===i}"`, label);
   const amount=(name,qty,key,max=9)=>`<div class="ha-stepper">${button(`data-act="minus" data-value="${key}" aria-label="Decrease ${name}" ${qty<=1?'disabled':''}`,'−')}<strong>${qty}</strong>${button(`data-act="plus" data-value="${key}" aria-label="Increase ${name}" ${qty>=max?'disabled':''}`,'+')}</div>`;
-  function summit(){
-    const routes=[
-      ['Aspen Loop','Easy','3.2 miles','2 hrs',52,['7:00 am','10:30 am','2:00 pm']],
-      ['Ridge Trail','Moderate','5.8 miles','4 hrs',84,['6:30 am','9:00 am','1:00 pm']],
-      ['Golden Hour','Easy','2.4 miles','90 min',45,['4:30 pm','5:00 pm','5:30 pm']]
-    ];
-    let route=0,day=0,slot=0,people=2,preview=false;
-    const dates=Array.from({length:5},(_,i)=>{const date=new Date();date.setDate(date.getDate()+1+i);return date});
-    const format=(d,options)=>d.toLocaleDateString('en-US',options);
-    return {
-      render(){
-        const [title,difficulty,dist,duration,cost,hours]=routes[route];
-        const date=format(dates[day],{weekday:'long',day:'numeric',month:'long'});
-        return `<div class="ha-bar"><div class="ha-brand"><svg viewBox="0 0 48 32" width="44" aria-hidden="true"><circle cx="30" cy="12" r="10" fill="#d0ef78"/><path d="M3 29 18 5 32 29H16L30 13 44 29" stroke="currentColor" stroke-width="4" fill="none"/></svg>Switchback</div><span>${icon('pin')} Flagstaff, AZ</span></div>
-        <div class="ha-trip">
-          <div class="ha-poster"><div class="ha-print">${landscape(route===2||slot===2)}</div>
-          <div class="ha-route">
-            <p class="ha-tag">Guided day hike · 0${route+1}</p><h2>${title}</h2>
-            <p>${difficulty} <span>·</span> ${dist} <span>·</span> ${duration}</p>
-          </div></div>
-          <div class="ha-panel">${preview?
-            `<p class="ha-tag">Itinerary preview</p><h2 tabindex="-1">Your day outside.</h2>
-             <p>This is a sample itinerary. No hike has been reserved.</p>
-             <dl>${[['Trail',title],['Date',date],['Depart',hours[slot]+' MST'],['Group',people+' hiker'+(people===1?'':'s')],['Total','$'+people*cost]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-             ${go('edit',icon('back')+' Edit itinerary','ha-main')}`:
-            `<p class="ha-tag">Northern Arizona / Day hikes</p><h2>Pick your trail.</h2>
-            <div class="ha-chipline" role="group" aria-label="Trail">${routes.map(([name],i)=>choice('trail',i,route,name)).join('')}</div>
-            <div class="ha-row"><h3>Choose a day</h3><span>${format(dates[0],{month:'short'})}${dates[0].getMonth()===dates[4].getMonth()?'':' – '+format(dates[4],{month:'short'})}</span></div>
-            <div class="ha-days" role="group" aria-label="Days">${dates.map((d,i)=>choice('day',i,day,'<span>'+format(d,{weekday:'short'})+'</span><b>'+d.getDate()+'</b>')).join('')}</div>
-            <div class="ha-row"><h3>Start time</h3><span>Arizona time</span></div>
-            <div class="ha-chipline" role="group" aria-label="Departure">${hours.map((t,i)=>choice('time',i,slot,t)).join('')}</div>
-            <div class="ha-row ha-group"><div><h3>Hikers</h3><span>$${cost} per person</span></div>${amount('number of hikers',people,'guests',6)}</div>
-            ${go('preview','Preview itinerary <b>$'+cost*people+'</b>'+icon('arrow'),'ha-main')}`}</div>
-        </div>`;
-      },
-      act(action,value){
-        if(action==='trail'){route=value;slot=0}
-        if(action==='day')day=value;
-        if(action==='time')slot=value;
-        if(action==='plus')people=Math.min(6,people+1);
-        if(action==='minus')people=Math.max(1,people-1);
-        preview=action==='preview';
-      }
+  // Calendar arithmetic uses whole days. Only the clock is in Flagstaff time.
+  function limone(container,stage) {
+    const clock=new Intl.DateTimeFormat('en-US',{timeZone:'America/Phoenix',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'});
+    const dayMs=86400000;
+    const dateOf=day=>new Date(day*dayMs);
+    const format=(day,options)=>dateOf(day).toLocaleDateString('en-US',{...options,timeZone:'UTC'});
+    const fullDate=day=>format(day,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+    const monthStart=(day,offset=0)=>{
+      const d=dateOf(day);
+      return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+offset,1)/dayMs;
     };
+    const hours=['5:00','5:30','6:00','6:30','7:00','7:30','8:00','8:30'];
+    let today,minute,party,day,slot;
+    function readClock(){
+      const t=Object.fromEntries(clock.formatToParts().map(p=>[p.type,Number(p.value)]));
+      today=Date.UTC(t.year,t.month-1,t.day)/dayMs;
+      minute=t.hour*60+t.minute;
+    }
+    // Illustrative table sizes rotate by service date. Allow 30 minutes' notice.
+    const openSlot=(d,i)=>i>=0 && i<hours.length && (d>today || (d===today && 17*60+30*i>=minute+30))
+      && [8,4,6,2,8,0,4,6][(d+i)%8]>=party;
+    const openDay=d=>d>=today && d<=today+90 && dateOf(d).getUTCDay()!==1 && hours.some((_,i)=>openSlot(d,i));
+    function findDay(start,step){
+      for(let d=start;d>=today && d<=today+90;d+=step)if(openDay(d))return d;
+    }
+    function reset(){
+      readClock();
+      party=2;
+      day=findDay(today,1);
+      slot=-1;
+    }
+    reset();
+    stage.innerHTML=`<div class="lm-layout">
+      <div class="lm-poster">
+        <div class="lm-logo">
+          <svg class="lm-lemon" viewBox="0 0 160 106" aria-hidden="true">
+            <path fill="#285a3b" d="M83 35Q57-3 5 24Q43 57 83 35M86 38Q121 49 151 5Q103 1 86 38"/>
+            <path stroke="#507936" fill="none" stroke-width="3" d="M35 24Q65 23 84 38L98 19M83 39L129 16"/>
+            <path fill="#ffc835" d="M44 54C45 32 77 29 92 33Q123 40 122 73Q132 84 116 85Q90 111 56 87C45 80 42 70 44 65Q32 56 44 54"/>
+            <path fill="#ffe778" d="M48 53Q71 22 104 44Q64 38 53 79Q44 68 48 53"/>
+            <path fill="none" stroke="#e8971f" stroke-linecap="round" stroke-width="4" d="M107 65v1M96 73v1M111 77v1M99 82v1"/>
+          </svg>
+          <span class="lm-kicker">Trattoria</span><span class="lm-name">Limone</span><span class="lm-location">Flagstaff, Arizona</span></div>
+        <img src="limone.svg" width="900" height="600" alt="Tagliatelle, a lemon and a glass of red wine on a checkered table.">
+        <div class="lm-service"><strong>Dinner</strong> Tuesday – Sunday <span>5 – 9:30 pm</span></div>
+      </div>
+      <div class="lm-book">
+        <section class="lm-pick" aria-labelledby="lm-title">
+          <h2 id="lm-title" tabindex="-1">Reserve a table</h2>
+          <div class="ha-row lm-party"><h3>Party size</h3>
+            <div class="ha-stepper">${button('data-act="minus" aria-label="Remove a guest"','−')}<strong aria-live="polite"></strong>${button('data-act="plus" aria-label="Add a guest"','+')}</div>
+          </div>
+          <div class="lm-month ha-row">
+            ${button('data-act="prev" aria-label="Previous month"',icon('back'))}
+            <h3 id="lm-month" aria-live="polite"></h3>
+            ${button('data-act="next" aria-label="Next month"',icon('arrow'))}
+          </div>
+          <div class="lm-week" aria-hidden="true">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(w=>'<span>'+w+'</span>').join('')}</div>
+          <div class="lm-days" role="group" aria-labelledby="lm-month"></div>
+          <div class="lm-dinner ha-row"><h3 id="lm-date" aria-live="polite"></h3><span>Arizona time</span></div>
+          <div class="lm-times" role="group" aria-labelledby="lm-date"></div>
+          <p class="lm-hint">Closed Mondays. Book up to 90 days ahead.</p>
+          ${button('data-act="continue" disabled','Choose a time','ha-main')}
+        </section>
+        <section class="lm-guest" hidden aria-labelledby="lm-details">
+          <h2 id="lm-details" tabindex="-1">Guest details</h2>
+          <p class="lm-selection"></p>
+          <p class="lm-info">Use fictional details. Nothing is sent or saved.</p>
+          <form autocomplete="off">
+            <label for="guest">Name</label><input id="guest" required maxlength="70" pattern=".*\\S.*" title="Enter a name" placeholder="Alex Morgan">
+            <label for="email">Email</label><input id="email" type="email" required maxlength="150" placeholder="alex@example.com">
+            <label for="notes">Special requests <span>(optional)</span></label><textarea id="notes" rows="3" maxlength="300" placeholder="Window seat, birthday, dietary needs…"></textarea>
+            <button class="ha-main" data-act="preview" type="submit">Preview reservation ${icon('arrow')}</button>
+            ${go('back','Change date, time or guests','ha-link')}
+          </form>
+        </section>
+        <section class="lm-review" hidden aria-labelledby="lm-preview">
+          <h2 id="lm-preview" tabindex="-1">Reservation preview</h2>
+          <p class="lm-info">Demo only. No table has been booked.</p>
+          <dl>${['Date','Time','Party','Name','Email','Requests'].map(label=>'<div><dt>'+label+'</dt><dd></dd></div>').join('')}</dl>
+          ${go('edit',icon('edit')+' Edit reservation','ha-main')}
+          ${go('reset','Start over','ha-link')}
+        </section>
+        <p class="lm-warning" role="alert"></p>
+      </div>
+    </div>`;
+    const get=selector=>stage.querySelector(selector);
+    const action=id=>get('[data-act="'+id+'"]');
+    const people=()=>party+(party===1?' guest':' guests');
+    const warning=get('.lm-warning');
+    const days=get('.lm-days');
+    const form=get('form');
+    function update(){
+      get('.ha-stepper strong').textContent=people();
+      action('minus').disabled=party===1;
+      action('plus').disabled=party===8;
+      const first=monthStart(day),end=monthStart(day,1);
+      get('#lm-month').textContent=format(day,{month:'long',year:'numeric'});
+      action('prev').disabled=!findDay(first-1,-1);
+      action('next').disabled=!findDay(end,1);
+      days.innerHTML=repeat(end-first,i=>{
+        const d=first+i, date=dateOf(d), picked=day===d;
+        const reason=date.getUTCDay()===1?', closed':openDay(d)?'':', unavailable';
+        return button(`data-date="${date.toISOString().slice(0,10)}" data-value="${d}" aria-label="${fullDate(d)+reason}" aria-pressed="${picked}"
+          tabindex="${picked?0:-1}" ${reason?'disabled':''} ${d===today?'aria-current="date"':''}
+          ${i===0?'style="grid-column:'+(date.getUTCDay()+1)+'"':''}`,date.getUTCDate());
+      });
+      get('#lm-date').textContent=format(day,{weekday:'short',month:'short',day:'numeric'});
+      get('.lm-times').innerHTML=hours.map((h,i)=>button(
+        `data-act="time" data-value="${i}" aria-pressed="${i===slot}" ${openSlot(day,i)?'':'disabled'}`,h+' pm')).join('');
+      setContinue();
+    }
+    function setContinue(){
+      action('continue').disabled=slot<0;
+      action('continue').innerHTML=slot<0?'Choose a time':'Continue '+icon('arrow');
+    }
+    function view(name){
+      for(const section of stage.querySelectorAll('section'))section.hidden=!section.classList.contains('lm-'+name);
+      container.scrollTop=0;
+      get('section:not([hidden]) h2').focus({preventScroll:true});
+    }
+    function selectDay(d){
+      if(d!==day){day=d;slot=-1}
+      update();
+    }
+    function validSelection(){
+      readClock();
+      if(openDay(day)&&openSlot(day,slot))return true;
+      slot=-1;
+      selectDay(openDay(day)?day:findDay(today,1));
+      view('pick');
+      warning.textContent='That time is no longer available. Choose another seating.';
+      return false;
+    }
+    days.addEventListener('keydown',event=>{
+      const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[event.key];
+      if(!delta||!event.target.dataset.date)return;
+      event.preventDefault();
+      const d=findDay(Number(event.target.dataset.value)+delta,Math.sign(delta));
+      if(d===undefined)return;
+      warning.textContent='';
+      selectDay(d);
+      days.querySelector('[aria-pressed=true]').focus();
+    });
+    stage.addEventListener('click',event=>{
+      const btn=event.target.closest('button');
+      if(!btn||btn.disabled||btn.type==='submit')return;
+      const {act,value}=btn.dataset;
+      warning.textContent='';
+      if(btn.hasAttribute('data-date')){
+        selectDay(Number(value));
+        days.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      }else if(act==='prev'||act==='next'){
+        const d=act==='prev'?findDay(monthStart(day)-1,-1):findDay(monthStart(day,1),1);
+        if(d!==undefined)selectDay(d);
+        if(btn.disabled)days.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      }else if(act==='plus'||act==='minus'){
+        party+=act==='plus'?1:-1;
+        if(!openSlot(day,slot))slot=-1;
+        selectDay(openDay(day)?day:findDay(day+1,1));
+        if(btn.disabled)action(act==='plus'?'minus':'plus').focus({preventScroll:true});
+      }else if(act==='time'){
+        slot=Number(value);
+        for(const option of get('.lm-times').children)option.setAttribute('aria-pressed',option===btn);
+        setContinue();
+      }else if(act==='continue'&&validSelection()){
+        get('.lm-selection').textContent=`${fullDate(day)}\n${hours[slot]} pm MST · ${people()}`;
+        view('guest');
+      }else if(act==='edit'||act==='back'||act==='reset'){
+        if(act==='reset'){
+          reset();
+          form.reset();
+          get('.lm-selection').textContent='';
+          stage.querySelectorAll('dd').forEach(item=>item.textContent='');
+        }
+        update();
+        view('pick');
+      }
+    });
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      if(!validSelection())return;
+      const values=[fullDate(day),hours[slot]+' pm MST',people(),get('#guest').value.trim(),get('#email').value.trim(),get('#notes').value.trim()];
+      stage.querySelectorAll('dd').forEach((item,i)=>{
+        item.textContent=values[i];
+        item.parentElement.hidden=!values[i];
+      });
+      view('review');
+    });
+    update();
   }
   function roaster(){
     let section='shop',delivery='pickup';
@@ -238,11 +343,12 @@
     };
   }
   window.mountDemo=(container,id)=>{
-    const model={booking:summit,store:roaster,portal:workspace}[id]();
     const stage=document.createElement('div');
     stage.className='hw-app ha-'+id;
     stage.tabIndex=-1;
     container.replaceChildren(stage);
+    if(id==='booking')return limone(container,stage);
+    const model={store:roaster,portal:workspace}[id]();
     stage.innerHTML=model.render();
     stage.addEventListener('click',event=>{
       const button=event.target.closest('button[data-act]');
@@ -251,7 +357,7 @@
       const y=stage.scrollTop;
       model.act(act,Number(value));
       stage.innerHTML=model.render();
-      const switchView=['shop','cart','checkout','preview','edit','clear','message','tab'].includes(act);
+      const switchView=['shop','cart','checkout','clear','message','tab'].includes(act);
       const focus=stage.querySelector('[data-act="'+act+'"]'+(value===undefined?'':'[data-value="'+value+'"]'));
       const pair=act==='plus'?'minus':act==='minus'?'plus':null;
       const twin=pair&&stage.querySelector('[data-act="'+pair+'"][data-value="'+value+'"]');

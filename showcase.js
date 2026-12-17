@@ -5,12 +5,13 @@
     ['landing','Sombra Studio','Tier 1','1 page','Show your services and collect inquiries.','sombra/index.html'],
     ['business','Good Mud','Tier 2','5 pages','Add contact forms, video and SEO.','business/index.html'],
     ['professional','Undertow','Tier 3','10–20 pages','Add animation, search monitoring and Google Ads setup.','professional/index.html'],
-    ['booking','Switchback','Online bookings','','Choose a hike, date and group size.'],
+    ['booking','Limone','Online bookings','','Choose a date, party size and dinner time.'],
     ['store','Daybreak','Online store','','Choose a roast and preview checkout.'],
     ['portal','Forma','Client portal','','Review a floor plan and request a change.']
   ];
   const byId=new Map(samples.map(s=>[s[0],s]));
   const heroMedia={
+    booking:'<img src="limone.svg" width="900" height="600" alt="Limone restaurant reservations">',
     landing:'<img src="sombra.webp" width="1080" height="680" alt="Sombra Studio interior design website">',
     business:'<img src="business.webp" width="1080" height="680" alt="Good Mud dog grooming website">',
     professional:'<video autoplay muted loop playsinline preload="metadata" poster="professional/media/salt1-sm.webp" aria-hidden="true"><source src="professional/media/salt.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)"><source src="professional/media/salt.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)"></video><img class="crest" src="professional/crest.svg" alt="">'
